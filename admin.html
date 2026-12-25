@@ -4,150 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Admin - Balantang Smart</title>
-
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
   body { background: #f5f7fa; color: #333; }
-  
-  /* LOGIN PAGE */
-  #loginPage {
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-  }
-  .login-container {
-    background: white; padding: 40px; border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-    width: 100%; max-width: 400px;
-  }
+  #loginPage { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+  .login-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); width: 100%; max-width: 400px; }
   .login-container h2 { text-align: center; color: #1e3a8a; margin-bottom: 10px; }
   .login-container p { text-align: center; color: #666; margin-bottom: 30px; }
   .form-group { margin-bottom: 20px; }
   .form-group label { display: block; margin-bottom: 8px; color: #333; font-weight: 600; font-size: 0.9rem; }
-  .form-group input, .form-group textarea, .form-group select {
-    width: 100%; padding: 12px; border: 1px solid #ddd;
-    border-radius: 8px; font-size: 14px; transition: 0.3s;
-  }
-  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-    border-color: #2a5298; outline: none; box-shadow: 0 0 0 3px rgba(42,82,152,0.1);
-  }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; transition: 0.3s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #2a5298; outline: none; box-shadow: 0 0 0 3px rgba(42,82,152,0.1); }
   .form-group textarea { resize: vertical; min-height: 100px; }
-  
-  .char-counter {
-    display: block; margin-top: 5px; font-size: 0.85rem;
-    color: #6c757d; text-align: right; font-weight: 500;
-    transition: color 0.3s;
-  }
+  .char-counter { display: block; margin-top: 5px; font-size: 0.85rem; color: #6c757d; text-align: right; font-weight: 500; }
   .char-counter.warning { color: #f59e0b; font-weight: 600; }
-  .char-counter.danger { color: #ef4444; font-weight: 700; animation: pulse 1s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-  
-  .limit-info {
-    background: #fff3cd; border-left: 4px solid #f59e0b;
-    padding: 10px; margin-bottom: 15px; border-radius: 4px;
-    font-size: 0.85rem; color: #856404;
-  }
-  
-  textarea.limit-warning { border-color: #f59e0b !important; box-shadow: 0 0 0 3px rgba(245,158,11,0.1) !important; }
-  textarea.limit-danger { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important; }
-  
-  .btn {
-    width: 100%; padding: 12px; background: #1e3a8a; color: white;
-    border: none; border-radius: 8px; font-size: 16px;
-    font-weight: 600; cursor: pointer; transition: 0.3s;
-  }
+  .char-counter.danger { color: #ef4444; font-weight: 700; }
+  .limit-info { background: #fff3cd; border-left: 4px solid #f59e0b; padding: 10px; margin-bottom: 15px; border-radius: 4px; font-size: 0.85rem; color: #856404; }
+  .btn { width: 100%; padding: 12px; background: #1e3a8a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
   .btn:hover { background: #2563eb; }
-  .btn-primary { background: #2a5298; }
-  .btn-primary:hover { background: #1e3c72; }
-  .btn-secondary { background: #6c757d; }
-  .btn-secondary:hover { background: #5a6268; }
-  .btn-danger { background: #ef4444; width: auto; padding: 8px 15px; font-size: 14px; }
-  .btn-danger:hover { background: #dc2626; }
-  .btn-warning { background: #f59e0b; width: auto; padding: 8px 15px; font-size: 14px; color: white;}
-  .btn-warning:hover { background: #d97706; }
+  .btn-primary { background: #2a5298; } .btn-primary:hover { background: #1e3c72; }
+  .btn-secondary { background: #6c757d; } .btn-secondary:hover { background: #5a6268; }
+  .btn-danger { background: #ef4444; width: auto; padding: 8px 15px; font-size: 14px; color: white; }
+  .btn-warning { background: #f59e0b; width: auto; padding: 8px 15px; font-size: 14px; color: white; }
+  .btn-success { background: #25D366; width: auto; padding: 8px 15px; font-size: 14px; color: white; }
   .btn-sm { padding: 5px 10px; font-size: 12px; margin-left: 5px; }
-  
-  .login-info {
-    text-align: center; margin-top: 20px; padding: 15px;
-    background: #f0f9ff; border-radius: 8px; font-size: 14px; color: #666;
-  }
-  
-  /* DASHBOARD LAYOUT */
+  .login-info { text-align: center; margin-top: 20px; padding: 15px; background: #f0f9ff; border-radius: 8px; font-size: 14px; color: #666; }
   #dashboard { display: none; min-height: 100vh; }
-  .sidebar {
-    width: 260px; background: #1e3a8a; color: white;
-    position: fixed; height: 100vh; overflow-y: auto; padding: 20px 0;
-    transition: transform 0.3s ease;
-  }
+  .sidebar { width: 260px; background: #1e3a8a; color: white; position: fixed; height: 100vh; overflow-y: auto; padding: 20px 0; z-index: 100; }
   .sidebar-header { padding: 0 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
   .sidebar-header h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
-  .menu-item {
-    padding: 15px 20px; cursor: pointer; transition: 0.3s;
-    display: flex; align-items: center; gap: 10px; font-size: 0.95rem;
-  }
+  .menu-item { padding: 15px 20px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: white; text-decoration: none; }
   .menu-item:hover { background: rgba(255,255,255,0.1); }
   .menu-item.active { background: rgba(255,255,255,0.2); border-left: 4px solid #ffd700; }
-  .main-content { margin-left: 260px; padding: 30px; transition: margin 0.3s ease; }
+  .main-content { margin-left: 260px; padding: 30px; }
   .main-content h1 { color: #1e3a8a; margin-bottom: 10px; font-size: 1.8rem; }
   .main-content > p { color: #666; margin-bottom: 30px; }
-  
   .panel { display: none; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
   .panel.active { display: block; }
   .panel h3 { color: #1e3a8a; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e5e7eb; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-  
   .data-list { margin-top: 30px; }
-  .data-item {
-    display: flex; align-items: center; padding: 15px;
-    background: #f9fafb; border-radius: 8px; margin-bottom: 10px; gap: 15px;
-    border: 1px solid #e5e7eb;
-  }
+  .data-item { display: flex; align-items: center; padding: 15px; background: #f9fafb; border-radius: 8px; margin-bottom: 10px; gap: 15px; border: 1px solid #e5e7eb; }
   .data-item img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
   .data-item-info { flex: 1; }
   .data-item-info strong { color: #1e3a8a; display: block; margin-bottom: 5px; }
   .data-item-info small { color: #666; display: block; }
   .btn-group { display: flex; gap: 8px; }
-  
   .logout-btn { margin: 20px; background: #ef4444; }
-  .logout-btn:hover { background: #dc2626; }
-  
-  .edit-indicator {
-    background: #fef3c7; color: #92400e; padding: 12px 15px;
-    border-radius: 8px; margin-bottom: 20px; display: none;
-    border-left: 4px solid #f59e0b; align-items: center; justify-content: space-between;
-  }
+  .edit-indicator { background: #fef3c7; color: #92400e; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; display: none; border-left: 4px solid #f59e0b; align-items: center; justify-content: space-between; }
   .edit-indicator.active { display: flex; }
   .edit-indicator button { background: #ef4444; color: white; border: none; padding: 5px 12px; border-radius: 5px; cursor: pointer; }
-
   .menu-toggle { display: none; position: fixed; top: 15px; left: 15px; z-index: 1000; background: #1e3a8a; color: white; border: none; padding: 10px 15px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
-
-  /* MODAL STYLES */
-  .modal {
-    position: fixed; z-index: 1000; left: 0; top: 0;
-    width: 100%; height: 100%;
-    overflow: auto; background-color: rgba(0,0,0,0.5);
-    display: none;
-  }
-  .modal.active { display: flex; justify-content: center; align-items: center; }
-  .modal-content {
-    background: white; border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    max-width: 500px; width: 90%;
-    margin: 100px auto; padding: 30px;
-    max-height: 90vh; overflow-y: auto;
-  }
+  .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9); }
+  .modal.active { display: flex !important; justify-content: center; align-items: center; }
+  .modal-content { background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); max-width: 500px; width: 90%; margin: 100px auto; padding: 30px; max-height: 90vh; overflow-y: auto; }
   .modal-content h3 { color: #1e3a8a; margin-bottom: 20px; }
-  
-  .mt-4 { margin-top: 2rem; }
-
-  /* RESPONSIVE */
   @media(max-width: 768px) {
     .menu-toggle { display: block; }
-    .sidebar { transform: translateX(-100%); z-index: 999; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+    .sidebar { transform: translateX(-100%); }
     .sidebar.active { transform: translateX(0); }
     .main-content { margin-left: 0; padding: 80px 20px 20px; }
     .form-row { grid-template-columns: 1fr; }
@@ -155,35 +71,11 @@
     .btn-group { width: 100%; justify-content: flex-end; margin-top: 10px; }
     .modal-content { margin: 20px auto; padding: 20px; }
   }
-
-/* Modal Preview */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 2000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.9);
-  animation: fadeIn 0.3s;
-}
-
-.modal.active {
-  display: flex !important;
-  justify-content: center;
-  align-items: center;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 </style>
 </head>
 <body>
 
-<button class="menu-toggle" onclick="toggleSidebar()"> Menu</button>
+<button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
 
 <!-- HALAMAN LOGIN -->
 <div id="loginPage">
@@ -196,10 +88,19 @@
     </div>
     <div class="form-group">
       <label>Password</label>
-      <input type="password" id="password" placeholder="Masukkan password">
+      <div style="position: relative;">
+        <input type="password" id="password" placeholder="Masukkan password" autocomplete="off" style="padding-right: 110px;">
+        <label style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem; color: #666; user-select: none; font-weight: 500; margin: 0;">
+          <input type="checkbox" id="showPassword" onchange="togglePassword()" style="width: 16px; height: 16px; cursor: pointer; accent-color: #1e3a8a;">
+          <span id="showPasswordLabel">Tampilkan</span>
+        </label>
+      </div>
     </div>
     <button class="btn" onclick="login()">Login</button>
-    <div class="login-info"><strong>Default:</strong> -</div>
+    <div class="login-info">
+      <strong>Default:</strong> admin / Aponk#1972<br>
+      <small style="color: #999; font-size: 0.75rem;">(Username: admin | Password: Aponk#1972)</small>
+    </div>
     <p style="margin-top: 20px; text-align: center;">
       <a href="index.html" style="color: #1e3a8a; font-weight: 600;">← Kembali ke Website</a>
     </p>
@@ -226,232 +127,98 @@
     <h1>Dashboard Admin</h1>
     <p>Kelola konten website Balantang Smart</p>
 
-    <!-- PANEL DASHBOARD -->
     <div id="panel-dashboard" class="panel active">
       <h3>Selamat Datang, Admin!</h3>
       <p>Gunakan menu di samping untuk mengelola konten website. Data yang Anda simpan akan langsung muncul di website secara real-time.</p>
       <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-        <div style="background: #f0f9ff; padding: 20px; border-radius: 10px; border-left: 4px solid #3b82f6;">
-            <h4 style="color: #1e3a8a;">📰 Total Berita</h4>
-            <p id="countBerita" style="font-size: 28px; font-weight: bold; margin-top: 10px; color: #1e3a8a;">0</p>
-        </div>
-        <div style="background: #f0fdf4; padding: 20px; border-radius: 10px; border-left: 4px solid #10b981;">
-            <h4 style="color: #065f46;">🖼️ Total Galeri</h4>
-            <p id="countGaleri" style="font-size: 28px; font-weight: bold; margin-top: 10px; color: #065f46;">0</p>
-        </div>
-        <div style="background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b;">
-            <h4 style="color: #92400e;">👥 Total Aparat</h4>
-            <p id="countPegawai" style="font-size: 28px; font-weight: bold; margin-top: 10px; color: #92400e;">0</p>
-        </div>
+        <div style="background: #f0f9ff; padding: 20px; border-radius: 10px; border-left: 4px solid #3b82f6;"><h4 style="color: #1e3a8a;">📰 Total Berita</h4><p id="countBerita" style="font-size: 28px; font-weight: bold; margin-top: 10px; color: #1e3a8a;">0</p></div>
+        <div style="background: #f0fdf4; padding: 20px; border-radius: 10px; border-left: 4px solid #10b981;"><h4 style="color: #065f46;">🖼️ Total Galeri</h4><p id="countGaleri" style="font-size: 28px; font-weight: bold; margin-top: 10px; color: #065f46;">0</p></div>
+        <div style="background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b;"><h4 style="color: #92400e;">👥 Total Aparat</h4><p id="countPegawai" style="font-size: 28px; font-weight: bold; margin-top: 10px; color: #92400e;">0</p></div>
       </div>
     </div>
 
-    <!-- PANEL DATA POTENSI WILAYAH -->
     <div id="panel-potensi" class="panel">
       <h3>📊 Kelola Data Potensi Wilayah</h3>
       <p style="color: #666; margin-bottom: 20px;">Kelola data statistik wilayah yang ditampilkan sebagai running text di homepage</p>
-      <div class="form-group">
-        <button onclick="showAddPotensi()" class="btn btn-primary">+ Tambah Data Potensi</button>
-      </div>
+      <div class="form-group"><button onclick="showAddPotensi()" class="btn btn-primary">+ Tambah Data Potensi</button></div>
       <div id="potensiList" class="data-list"></div>
     </div>
 
-    <!-- PANEL BERITA -->
     <div id="panel-berita" class="panel">
-      <h3> Kelola Berita</h3>
-      <div id="beritaEditIndicator" class="edit-indicator">
-        <span>✏️ <strong>Mode Edit:</strong> Anda sedang mengubah berita.</span>
-        <button onclick="cancelEditBerita()">Batal</button>
-      </div>
+      <h3>📰 Kelola Berita</h3>
+      <div id="beritaEditIndicator" class="edit-indicator"><span>✏️ <strong>Mode Edit:</strong> Anda sedang mengubah berita.</span><button onclick="cancelEditBerita()">Batal</button></div>
       <input type="hidden" id="beritaEditKey">
-      <div class="form-group">
-        <label>Judul Berita <small style="color:#666">(Maksimal 100 karakter)</small></label>
-        <input type="text" id="beritaJudul" placeholder="Masukkan judul berita..." maxlength="100">
-        <span class="char-counter" id="beritaJudul_counter">0 / 100 karakter</span>
-      </div>
+      <div class="form-group"><label>Judul Berita <small style="color:#666">(Maksimal 100 karakter)</small></label><input type="text" id="beritaJudul" placeholder="Masukkan judul berita..." maxlength="100"><span class="char-counter" id="beritaJudul_counter">0 / 100 karakter</span></div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Tanggal</label>
-          <input type="date" id="beritaTanggal">
-        </div>
-        <div class="form-group">
-          <label>URL Gambar (Opsional)</label>
-          <input type="text" id="beritaGambar" placeholder="https://...">
-        </div>
+        <div class="form-group"><label>Tanggal</label><input type="date" id="beritaTanggal"></div>
+        <div class="form-group"><label>URL Gambar (Opsional)</label><input type="text" id="beritaGambar" placeholder="https://..."></div>
       </div>
-      <div class="form-group">
-        <label>Isi Berita <small style="color:#666">(Maksimal 10.000 karakter)</small></label>
-        <div class="limit-info">⚠️ <strong>Rekomendasi:</strong> Berita yang baik antara 300-800 kata.</div>
-        <textarea id="beritaIsi" rows="6" placeholder="Tulis isi berita lengkap di sini..." maxlength="10000"></textarea>
-        <span class="char-counter" id="beritaIsi_counter">0 / 10.000 karakter</span>
-      </div>
+      <div class="form-group"><label>Isi Berita <small style="color:#666">(Maksimal 10.000 karakter)</small></label><div class="limit-info">⚠️ <strong>Rekomendasi:</strong> Berita yang baik antara 300-800 kata.</div><textarea id="beritaIsi" rows="6" placeholder="Tulis isi berita lengkap di sini..." maxlength="10000"></textarea><span class="char-counter" id="beritaIsi_counter">0 / 10.000 karakter</span></div>
       <button class="btn" id="beritaBtn" onclick="simpanBerita()">💾 Simpan Berita</button>
       <div class="data-list" id="listBerita"></div>
     </div>
 
-    <!-- PANEL GALERI -->
     <div id="panel-galeri" class="panel">
-      <h3> Kelola Galeri Kegiatan</h3>
-      <div id="galeriEditIndicator" class="edit-indicator">
-        <span>✏️ <strong>Mode Edit:</strong> Anda sedang mengubah galeri.</span>
-        <button onclick="cancelEditGaleri()">Batal</button>
-      </div>
+      <h3>📸 Kelola Galeri Kegiatan</h3>
+      <div id="galeriEditIndicator" class="edit-indicator"><span>✏️ <strong>Mode Edit:</strong> Anda sedang mengubah galeri.</span><button onclick="cancelEditGaleri()">Batal</button></div>
       <input type="hidden" id="galeriEditKey">
       <div class="form-row">
-        <div class="form-group">
-          <label>Jenis Konten</label>
-          <select id="galeriJenis">
-            <option value="foto">📷 Foto</option>
-            <option value="video">🎥 Video (YouTube)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Kategori</label>
-          <select id="galeriKategori">
-            <option value="Gotong Royong">🤝 Gotong Royong</option>
-            <option value="Rapat Warga">🗣️ Rapat Warga</option>
-            <option value="Kegiatan Sosial">❤️ Kegiatan Sosial</option>
-            <option value="Pembangunan">🏗️ Pembangunan</option>
-            <option value="Keagamaan">🕌 Keagamaan</option>
-            <option value="Olahraga">⚽ Olahraga</option>
-            <option value="Pendidikan">📚 Pendidikan</option>
-            <option value="Kesehatan">🏥 Kesehatan</option>
-            <option value="Lingkungan">🌿 Lingkungan</option>
-            <option value="Kepemudaan">👦 Kepemudaan</option>
-          </select>
-        </div>
+        <div class="form-group"><label>Jenis Konten</label><select id="galeriJenis"><option value="foto">📷 Foto</option><option value="video">🎥 Video (YouTube)</option></select></div>
+        <div class="form-group"><label>Kategori</label><select id="galeriKategori"><option value="Gotong Royong">🤝 Gotong Royong</option><option value="Rapat Warga">🗣️ Rapat Warga</option><option value="Kegiatan Sosial">❤️ Kegiatan Sosial</option><option value="Pembangunan">🏗️ Pembangunan</option><option value="Keagamaan">🕌 Keagamaan</option><option value="Olahraga">⚽ Olahraga</option><option value="Pendidikan">📚 Pendidikan</option><option value="Kesehatan">🏥 Kesehatan</option><option value="Lingkungan">🌿 Lingkungan</option><option value="Kepemudaan">👦 Kepemudaan</option></select></div>
       </div>
-      <div class="form-group">
-        <label>Judul Kegiatan <small style="color:#666">(Maksimal 80 karakter)</small></label>
-        <input type="text" id="galeriJudul" placeholder="Nama kegiatan..." maxlength="80">
-        <span class="char-counter" id="galeriJudul_counter">0 / 80 karakter</span>
-      </div>
+      <div class="form-group"><label>Judul Kegiatan <small style="color:#666">(Maksimal 80 karakter)</small></label><input type="text" id="galeriJudul" placeholder="Nama kegiatan..." maxlength="80"><span class="char-counter" id="galeriJudul_counter">0 / 80 karakter</span></div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Tanggal Kegiatan</label>
-          <input type="date" id="galeriTanggal">
-        </div>
-        <div class="form-group">
-          <label>URL Gambar / Link YouTube</label>
-          <input type="text" id="galeriURL" placeholder="https://...">
-        </div>
+        <div class="form-group"><label>Tanggal Kegiatan</label><input type="date" id="galeriTanggal"></div>
+        <div class="form-group"><label>URL Gambar / Link YouTube</label><input type="text" id="galeriURL" placeholder="https://..."></div>
       </div>
-      <div class="form-group">
-        <label>Deskripsi Singkat <small style="color:#666">(Maksimal 500 karakter)</small></label>
-        <div class="limit-info">💡 <strong>Tips:</strong> Buat deskripsi yang singkat, padat, dan menarik.</div>
-        <textarea id="galeriDeskripsi" rows="3" placeholder="Deskripsi singkat kegiatan..." maxlength="500"></textarea>
-        <span class="char-counter" id="galeriDeskripsi_counter">0 / 500 karakter</span>
-      </div>
+      <div class="form-group"><label>Deskripsi Singkat <small style="color:#666">(Maksimal 500 karakter)</small></label><div class="limit-info">💡 <strong>Tips:</strong> Buat deskripsi yang singkat, padat, dan menarik.</div><textarea id="galeriDeskripsi" rows="3" placeholder="Deskripsi singkat kegiatan..." maxlength="500"></textarea><span class="char-counter" id="galeriDeskripsi_counter">0 / 500 karakter</span></div>
       <button class="btn" id="galeriBtn" onclick="simpanGaleri()">💾 Simpan ke Galeri</button>
       <div class="data-list" id="listGaleri"></div>
     </div>
 
-    <!-- PANEL APARAT -->
     <div id="panel-pegawai" class="panel">
-      <h3> Kelola Aparat Kelurahan</h3>
-      <div id="pegawaiEditIndicator" class="edit-indicator">
-        <span>✏️ <strong>Mode Edit:</strong> Anda sedang mengubah data aparat.</span>
-        <button onclick="cancelEditPegawai()">Batal</button>
-      </div>
+      <h3>👥 Kelola Aparat Kelurahan</h3>
+      <div id="pegawaiEditIndicator" class="edit-indicator"><span>✏️ <strong>Mode Edit:</strong> Anda sedang mengubah data aparat.</span><button onclick="cancelEditPegawai()">Batal</button></div>
       <input type="hidden" id="pegawaiEditKey">
       <div class="form-row">
-        <div class="form-group">
-          <label>Nama Lengkap</label>
-          <input type="text" id="pegawaiNama" placeholder="Nama lengkap beserta gelar...">
-        </div>
-        <div class="form-group">
-          <label>Jabatan</label>
-          <input type="text" id="pegawaiJabatan" placeholder="Contoh: Lurah, Staf, Babinsa...">
-        </div>
+        <div class="form-group"><label>Nama Lengkap</label><input type="text" id="pegawaiNama" placeholder="Nama lengkap beserta gelar..."></div>
+        <div class="form-group"><label>Jabatan</label><input type="text" id="pegawaiJabatan" placeholder="Contoh: Lurah, Staf, Babinsa..."></div>
       </div>
-      <div class="form-group">
-        <label>Unit / Bagian</label>
-        <input type="text" id="pegawaiUnit" placeholder="Contoh: Kelurahan Balantang...">
-      </div>
-      <div class="form-group">
-        <label>📷 Upload Foto Aparat (Maks 500KB)</label>
-        <input type="file" id="pegawaiFoto" accept="image/*">
-        <small style="color: #666; display: block; margin-top: 5px;">Kosongkan jika tidak ingin mengubah foto saat mode edit.</small>
-      </div>
-      <div class="form-group">
-        <label> Atau Masukkan URL Foto (Cloudinary/ImgBB)</label>
-        <input type="text" id="pegawaiFotoURL" placeholder="https://res.cloudinary.com/...">
-      </div>
+      <div class="form-group"><label>Unit / Bagian</label><input type="text" id="pegawaiUnit" placeholder="Contoh: Kelurahan Balantang..."></div>
+      <div class="form-group"><label>📷 Upload Foto Aparat (Maks 500KB)</label><input type="file" id="pegawaiFoto" accept="image/*"><small style="color: #666; display: block; margin-top: 5px;">Kosongkan jika tidak ingin mengubah foto saat mode edit.</small></div>
+      <div class="form-group"><label>🔗 Atau Masukkan URL Foto (Cloudinary/ImgBB)</label><input type="text" id="pegawaiFotoURL" placeholder="https://res.cloudinary.com/..."></div>
       <button class="btn" id="pegawaiBtn" onclick="simpanPegawai()">💾 Simpan Aparat</button>
       <div class="data-list" id="listPegawai"></div>
     </div>
 
-    <!-- PANEL VISI MISI -->
     <div id="panel-visimisi" class="panel">
-      <h3> Edit Visi & Misi</h3>
+      <h3>🎯 Edit Visi & Misi</h3>
       <div class="form-group"><label>Visi</label><textarea id="visiText" rows="4" placeholder="Masukkan visi Kelurahan Balantang..."></textarea></div>
       <div class="form-group"><label>Misi</label><textarea id="misiText" rows="6" placeholder="Masukkan misi Kelurahan Balantang..."></textarea></div>
       <button class="btn" onclick="simpanVisiMisi()">💾 Simpan Visi & Misi</button>
     </div>
 
-    <!-- PANEL SAMBUTAN LURAH -->
     <div id="panel-sambutan" class="panel">
       <h3>🎤 Sambutan Lurah Balantang</h3>
       <p style="color: #666; margin-bottom: 20px;">Kelola foto dan teks sambutan Lurah yang tampil di halaman utama website.</p>
       <div class="form-row">
-        <div class="form-group">
-          <label>Nama Lengkap Lurah</label>
-          <input type="text" id="sambutanNama" placeholder="Contoh: Drs. H. Ahmad, M.Si">
-        </div>
-        <div class="form-group">
-          <label>Jabatan</label>
-          <input type="text" id="sambutanJabatan" placeholder="Contoh: Lurah Balantang" value="Lurah Balantang">
-        </div>
+        <div class="form-group"><label>Nama Lengkap Lurah</label><input type="text" id="sambutanNama" placeholder="Contoh: Drs. H. Ahmad, M.Si"></div>
+        <div class="form-group"><label>Jabatan</label><input type="text" id="sambutanJabatan" placeholder="Contoh: Lurah Balantang" value="Lurah Balantang"></div>
       </div>
-      <div class="form-group">
-        <label>📷 Upload Foto Lurah (Maks 500KB)</label>
-        <input type="file" id="sambutanFoto" accept="image/*">
-        <small style="color: #666; display: block; margin-top: 5px;">Disarankan: foto formal dengan latar belakang polos.</small>
-      </div>
-      <div class="form-group">
-        <label>🔗 Atau Masukkan URL Foto (Cloudinary/ImgBB)</label>
-        <input type="text" id="sambutanFotoURL" placeholder="https://res.cloudinary.com/...">
-      </div>
-      <div class="form-group">
-        <label>📝 Teks Sambutan</label>
-        <textarea id="sambutanTeks" rows="10" placeholder="Tulis sambutan Lurah di sini...&#10;&#10;Gunakan Enter untuk membuat paragraf baru."></textarea>
-        <small style="color: #666; display: block; margin-top: 5px;">💡 Tip: Tekan Enter 2x untuk membuat paragraf baru.</small>
-      </div>
+      <div class="form-group"><label>📷 Upload Foto Lurah (Maks 500KB)</label><input type="file" id="sambutanFoto" accept="image/*"><small style="color: #666; display: block; margin-top: 5px;">Disarankan: foto formal dengan latar belakang polos.</small></div>
+      <div class="form-group"><label>🔗 Atau Masukkan URL Foto (Cloudinary/ImgBB)</label><input type="text" id="sambutanFotoURL" placeholder="https://res.cloudinary.com/..."></div>
+      <div class="form-group"><label>📝 Teks Sambutan</label><textarea id="sambutanTeks" rows="10" placeholder="Tulis sambutan Lurah di sini...&#10;&#10;Gunakan Enter untuk membuat paragraf baru."></textarea><small style="color: #666; display: block; margin-top: 5px;">💡 Tip: Tekan Enter 2x untuk membuat paragraf baru.</small></div>
       <button class="btn" onclick="simpanSambutan()">💾 Simpan Sambutan</button>
     </div>
 
-    <!-- PANEL KONTAK -->
     <div id="panel-kontak" class="panel">
       <h3>📞 Edit Informasi Kontak</h3>
-      <div class="form-group">
-        <label>Alamat Lengkap</label>
-        <textarea id="kontakAlamat" rows="3" placeholder="Masukkan alamat lengkap kantor kelurahan"></textarea>
-      </div>
-      <div class="form-group">
-        <label> WhatsApp 1 (Layanan Umum)</label>
-        <input type="text" id="kontakTelepon1" placeholder="Contoh: 0812-3456-7890">
-        <small style="color: #666; display: block; margin-top: 5px;">Nomor utama untuk pelayanan umum</small>
-      </div>
-      <div class="form-group">
-        <label>📱 WhatsApp 2 (Pengaduan)</label>
-        <input type="text" id="kontakTelepon2" placeholder="Contoh: 0813-9876-5432">
-        <small style="color: #666; display: block; margin-top: 5px;">Nomor untuk pengaduan masyarakat</small>
-      </div>
-      <div class="form-group">
-        <label>📱 WhatsApp 3 (Darurat)</label>
-        <input type="text" id="kontakTelepon3" placeholder="Contoh: 0811-1111-2222">
-        <small style="color: #666; display: block; margin-top: 5px;">Nomor darurat / prioritas tinggi</small>
-      </div>
-      <div class="form-group">
-        <label>📧 Email</label>
-        <input type="email" id="kontakEmail" placeholder="contoh@email.com">
-      </div>
-      <!-- Tambahkan kode ini di dalam <form id="form-kontak">, tepat sebelum tombol Simpan Kontak -->
-<div class="form-group">
-    <label>🗺️ URL Embed Google Maps</label>
-    <input type="url" id="kontak-map-embed" placeholder="https://www.google.com/maps/embed?pb=...">
-    <small>Cara dapat: Buka Google Maps > Share > Embed a map > Copy bagian src="..."</small>
-</div>
+      <div class="form-group"><label>Alamat Lengkap</label><textarea id="kontakAlamat" rows="3" placeholder="Masukkan alamat lengkap kantor kelurahan"></textarea></div>
+      <div class="form-group"><label>📱 WhatsApp 1 (Layanan Umum)</label><input type="text" id="kontakTelepon1" placeholder="Contoh: 0812-3456-7890"><small style="color: #666; display: block; margin-top: 5px;">Nomor utama untuk pelayanan umum</small></div>
+      <div class="form-group"><label>📱 WhatsApp 2 (Pengaduan)</label><input type="text" id="kontakTelepon2" placeholder="Contoh: 0813-9876-5432"><small style="color: #666; display: block; margin-top: 5px;">Nomor untuk pengaduan masyarakat</small></div>
+      <div class="form-group"><label>📱 WhatsApp 3 (Darurat)</label><input type="text" id="kontakTelepon3" placeholder="Contoh: 0811-1111-2222"><small style="color: #666; display: block; margin-top: 5px;">Nomor darurat / prioritas tinggi</small></div>
+      <div class="form-group"><label>📧 Email</label><input type="email" id="kontakEmail" placeholder="contoh@email.com"></div>
+      <div class="form-group"><label>🗺️ URL Embed Google Maps</label><input type="url" id="kontak-map-embed" placeholder="https://www.google.com/maps/embed?pb=..."><small>Cara dapat: Buka Google Maps > Share > Embed a map > Copy bagian src="..."</small></div>
       <button class="btn" onclick="simpanKontak()">💾 Simpan Kontak</button>
     </div>
 
@@ -463,25 +230,10 @@
   <div class="modal-content">
     <h3 id="modalPotensiTitle">Tambah Data Potensi</h3>
     <input type="hidden" id="potensiKey">
-    <div class="form-group">
-      <label>Icon (Emoji)</label>
-      <input type="text" id="potensiIcon" placeholder="Contoh: 👥" maxlength="5" value="📊">
-      <small style="color: #666;">Gunakan 1 emoji sebagai ikon</small>
-    </div>
-    <div class="form-group">
-      <label>Judul Data *</label>
-      <input type="text" id="potensiJudul" placeholder="Contoh: JUMLAH JIWA" required maxlength="50">
-    </div>
-    <div class="form-group">
-      <label>Nilai / Angka *</label>
-      <input type="text" id="potensiNilai" placeholder="Contoh: 5.234" required maxlength="50">
-      <small style="color: #666;">Masukkan angka/data (contoh: 5.234, 1.456 KK, 3.000 hektar)</small>
-    </div>
-    <div class="form-group">
-      <label>Urutan Tampilan</label>
-      <input type="number" id="potensiOrder" placeholder="1" min="1" value="1">
-      <small style="color: #666;">Angka terkecil tampil paling kiri</small>
-    </div>
+    <div class="form-group"><label>Icon (Emoji)</label><input type="text" id="potensiIcon" placeholder="Contoh: 👥" maxlength="5" value="📊"><small style="color: #666;">Gunakan 1 emoji sebagai ikon</small></div>
+    <div class="form-group"><label>Judul Data *</label><input type="text" id="potensiJudul" placeholder="Contoh: JUMLAH JIWA" required maxlength="50"></div>
+    <div class="form-group"><label>Nilai / Angka *</label><input type="text" id="potensiNilai" placeholder="Contoh: 5.234" required maxlength="50"><small style="color: #666;">Masukkan angka/data (contoh: 5.234, 1.456 KK, 3.000 hektar)</small></div>
+    <div class="form-group"><label>Urutan Tampilan</label><input type="number" id="potensiOrder" placeholder="1" min="1" value="1"><small style="color: #666;">Angka terkecil tampil paling kiri</small></div>
     <div class="form-group" style="margin-top: 20px; display: flex; gap: 10px;">
       <button onclick="savePotensi()" class="btn btn-primary" style="flex: 1;">💾 Simpan</button>
       <button onclick="closeModalPotensi()" class="btn btn-secondary" style="flex: 1;">Batal</button>
@@ -490,7 +242,7 @@
 </div>
 
 <script>
-// ====== KONFIGURASI FIREBASE ======
+// ====== 1. KONFIGURASI FIREBASE (HANYA 1x) ======
 const firebaseConfig = {
   apiKey: "AIzaSyAtat2xtBptqpkWu4qR9nKXbF71BcJSy6A",
   authDomain: "balantang-smart.firebaseapp.com",
@@ -501,15 +253,27 @@ const firebaseConfig = {
   appId: "1:940310052288:web:b5e3b0dcaedb4d5ac79c25",
   measurementId: "G-CNTBME13MB"
 };
-
 firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
 
-// ====== LOGIN & LOGOUT ======
+// ====== 2. URL PUBLIK WEBSITE (GANTI SESUAI ALAMAT ASLI) ======
+const PUBLIC_URL = 'https://balantangsmaert-ai.github.io/balantangsmaert/';
+
+// ====== 3. FITUR TAMPILKAN/SEMBUNYIKAN PASSWORD ======
+window.togglePassword = function() {
+  const pwd = document.getElementById('password');
+  const cb  = document.getElementById('showPassword');
+  const lbl = document.getElementById('showPasswordLabel');
+  if (!pwd || !cb) return;
+  if (cb.checked) { pwd.type = 'text'; if (lbl) lbl.textContent = 'Sembunyikan'; }
+  else { pwd.type = 'password'; if (lbl) lbl.textContent = 'Tampilkan'; }
+};
+
+// ====== 4. LOGIN & LOGOUT ======
 function login() {
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
-  if (username === 'admin' && password === 'aponk#1972') {
+  if (username === 'admin' && password === 'Aponk#1972') {
     sessionStorage.setItem('isLoggedIn', 'true');
     document.getElementById('loginPage').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
@@ -518,29 +282,18 @@ function login() {
     alert('❌ Username atau password salah!');
   }
 }
-
 function logout() {
-  if (confirm('Yakin ingin logout?')) {
-    sessionStorage.removeItem('isLoggedIn');
-    location.reload();
-  }
+  if (confirm('Yakin ingin logout?')) { sessionStorage.removeItem('isLoggedIn'); location.reload(); }
 }
 
-// ====== NAVIGASI & SIDEBAR MOBILE ======
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('active');
-}
-
+// ====== 5. NAVIGASI & SIDEBAR ======
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); }
 function showPanel(panelId, menuElement) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById(panelId).classList.add('active');
-  
   document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-  if(menuElement) menuElement.classList.add('active');
-  
+  if (menuElement) menuElement.classList.add('active');
   document.getElementById('sidebar').classList.remove('active');
-  
-  // Load data berdasarkan panel
   if (panelId === 'panel-berita') tampilkanBerita();
   if (panelId === 'panel-galeri') tampilkanGaleri();
   if (panelId === 'panel-pegawai') tampilkanPegawai();
@@ -550,41 +303,36 @@ function showPanel(panelId, menuElement) {
   if (panelId === 'panel-kontak') loadKontak();
   if (panelId === 'panel-dashboard') updateDashboardCounts();
 }
-
 function updateDashboardCounts() {
   database.ref('berita').once('value').then(s => document.getElementById('countBerita').textContent = Object.keys(s.val() || {}).length);
   database.ref('galeri').once('value').then(s => document.getElementById('countGaleri').textContent = Object.keys(s.val() || {}).length);
   database.ref('pegawai').once('value').then(s => document.getElementById('countPegawai').textContent = Object.keys(s.val() || {}).length);
 }
 
-// ====== FUNGSI COUNTER KARAKTER ======
+// ====== 6. COUNTER KARAKTER ======
 function buatCounter(elementId, maxLimit) {
   const element = document.getElementById(elementId);
   if (!element) return;
-  const counter = document.createElement('span');
-  counter.className = 'char-counter';
-  counter.id = elementId + '_counter';
-  counter.textContent = `0 / ${maxLimit.toLocaleString()} karakter`;
-  element.parentNode.insertBefore(counter, element.nextSibling);
-  
+  let counter = document.getElementById(elementId + '_counter');
+  if (!counter) {
+    counter = document.createElement('span');
+    counter.className = 'char-counter';
+    counter.id = elementId + '_counter';
+    element.parentNode.insertBefore(counter, element.nextSibling);
+  }
   element.addEventListener('input', function() {
     const panjang = this.value.length;
     const persen = (panjang / maxLimit) * 100;
-    counter.textContent = `${panjang.toLocaleString()} / ${maxLimit.toLocaleString()} karakter`;
+    counter.textContent = panjang.toLocaleString() + ' / ' + maxLimit.toLocaleString() + ' karakter';
     counter.className = 'char-counter';
     this.classList.remove('limit-warning', 'limit-danger');
-    if (persen >= 95) {
-      counter.classList.add('danger');
-      this.classList.add('limit-danger');
-    } else if (persen >= 80) {
-      counter.classList.add('warning');
-      this.classList.add('limit-warning');
-    }
+    if (persen >= 95) { counter.classList.add('danger'); this.classList.add('limit-danger'); }
+    else if (persen >= 80) { counter.classList.add('warning'); this.classList.add('limit-warning'); }
   });
   element.dispatchEvent(new Event('input'));
 }
 
-// ====== KELOLA DATA POTENSI WILAYAH (CRUD) ======
+// ====== 7. KELOLA DATA POTENSI ======
 function showAddPotensi() {
   document.getElementById('modalPotensiTitle').textContent = 'Tambah Data Potensi';
   document.getElementById('potensiKey').value = '';
@@ -594,60 +342,26 @@ function showAddPotensi() {
   document.getElementById('potensiOrder').value = '1';
   document.getElementById('modalPotensi').classList.add('active');
 }
-
 function loadDataPotensi() {
   database.ref('dataPotensi').once('value').then(snapshot => {
     const data = snapshot.val() || {};
     const potensiList = document.getElementById('potensiList');
-    
     if (Object.keys(data).length === 0) {
-      // Tampilkan tombol untuk memuat data default
-      potensiList.innerHTML = `
-        <div style="text-align: center; padding: 30px;">
-          <p style="color: #666; margin-bottom: 20px; font-size: 1.1rem;">
-            📭 Belum ada data potensi wilayah.
-          </p>
-          <p style="color: #888; margin-bottom: 20px;">
-            Klik tombol di bawah untuk memuat data default, atau tambah data baru secara manual.
-          </p>
-          <button onclick="loadDefaultPotensi()" class="btn btn-primary" style="max-width: 300px; margin: 0 auto;">
-            📊 Muat Data Default
-          </button>
-          <div style="margin-top: 30px;">
-            <button onclick="showAddPotensi()" class="btn btn-secondary" style="max-width: 300px; margin: 0 auto;">
-              + Tambah Data Manual
-            </button>
-          </div>
-        </div>
-      `;
+      potensiList.innerHTML = '<div style="text-align: center; padding: 30px;"><p style="color: #666; margin-bottom: 20px; font-size: 1.1rem;">📭 Belum ada data potensi wilayah.</p><p style="color: #888; margin-bottom: 20px;">Klik tombol di bawah untuk memuat data default, atau tambah data baru secara manual.</p><button onclick="loadDefaultPotensi()" class="btn btn-primary" style="max-width: 300px; margin: 0 auto;">📊 Muat Data Default</button><div style="margin-top: 30px;"><button onclick="showAddPotensi()" class="btn btn-secondary" style="max-width: 300px; margin: 0 auto;">+ Tambah Data Manual</button></div></div>';
       return;
     }
-    
     const potensiArray = Object.entries(data).map(([key, value]) => ({ key, ...value }));
     potensiArray.sort((a, b) => (a.order || 99) - (b.order || 99));
     let html = '<div style="display: grid; gap: 10px;">';
     potensiArray.forEach(item => {
-      html += `
-        <div class="data-item">
-          <div class="data-item-info">
-            <strong>${item.icon || '📊'} ${item.judul || ''} : ${item.nilai || ''}</strong>
-            <small style="color: #666;">Urutan: ${item.order || '-'}</small>
-          </div>
-          <div class="btn-group">
-            <button class="btn btn-warning btn-sm" onclick="editPotensi('${item.key}')">✏️ Edit</button>
-            <button class="btn btn-danger btn-sm" onclick="deletePotensi('${item.key}')">️ Hapus</button>
-          </div>
-        </div>`;
+      html += '<div class="data-item"><div class="data-item-info"><strong>' + (item.icon || '📊') + ' ' + (item.judul || '') + ' : ' + (item.nilai || '') + '</strong><small style="color: #666;">Urutan: ' + (item.order || '-') + '</small></div><div class="btn-group"><button class="btn btn-warning btn-sm" onclick="editPotensi(\'' + item.key + '\')">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="deletePotensi(\'' + item.key + '\')">🗑️ Hapus</button></div></div>';
     });
     html += '</div>';
     potensiList.innerHTML = html;
   });
 }
-
-// Fungsi untuk memuat data default ke Firebase
 function loadDefaultPotensi() {
   if (!confirm('Muat data default? Data ini akan tersimpan di Firebase dan bisa diedit.')) return;
-  
   const defaultData = [
     { icon: '👥', judul: 'JUMLAH JIWA', nilai: '5.234', order: 1 },
     { icon: '🏠', judul: 'JUMLAH KK', nilai: '1.456', order: 2 },
@@ -658,21 +372,10 @@ function loadDefaultPotensi() {
     { icon: '🏥', judul: 'FASILITAS KESEHATAN', nilai: '3 UNIT', order: 7 },
     { icon: '💼', judul: 'JUMLAH UMKM', nilai: '125 UNIT', order: 8 }
   ];
-  
   const updates = {};
-  defaultData.forEach(item => {
-    const newKey = database.ref('dataPotensi').push().key;
-    updates['dataPotensi/' + newKey] = item;
-  });
-  
-  database.ref().update(updates).then(() => {
-    alert('✅ Data default berhasil dimuat! Sekarang Anda bisa mengedit data tersebut.');
-    loadDataPotensi();
-  }).catch(error => {
-    alert('❌ Gagal memuat data: ' + error.message);
-  });
+  defaultData.forEach(item => { const newKey = database.ref('dataPotensi').push().key; updates['dataPotensi/' + newKey] = item; });
+  database.ref().update(updates).then(() => { alert('✅ Data default berhasil dimuat!'); loadDataPotensi(); }).catch(error => { alert('❌ Gagal memuat data: ' + error.message); });
 }
-
 function editPotensi(key) {
   database.ref('dataPotensi/' + key).once('value').then(snapshot => {
     const data = snapshot.val();
@@ -687,97 +390,52 @@ function editPotensi(key) {
     }
   });
 }
-
 function savePotensi() {
   const key = document.getElementById('potensiKey').value;
   const icon = document.getElementById('potensiIcon').value || '📊';
   const judul = document.getElementById('potensiJudul').value.trim();
   const nilai = document.getElementById('potensiNilai').value.trim();
   const order = parseInt(document.getElementById('potensiOrder').value) || 99;
-  
-  if (!judul || !nilai) {
-    alert('❌ Judul dan Nilai wajib diisi!');
-    return;
-  }
-  
+  if (!judul || !nilai) { alert('❌ Judul dan Nilai wajib diisi!'); return; }
   const data = { icon, judul, nilai, order };
-  
-  if (key) {
-    database.ref('dataPotensi/' + key).update(data).then(() => {
-      alert('✅ Data potensi berhasil diperbarui!');
-      closeModalPotensi();
-      loadDataPotensi();
-    });
-  } else {
-    database.ref('dataPotensi').push(data).then(() => {
-      alert('✅ Data potensi berhasil ditambahkan!');
-      closeModalPotensi();
-      loadDataPotensi();
-    });
-  }
+  if (key) { database.ref('dataPotensi/' + key).update(data).then(() => { alert('✅ Data potensi diperbarui!'); closeModalPotensi(); loadDataPotensi(); }); }
+  else { database.ref('dataPotensi').push(data).then(() => { alert('✅ Data potensi ditambahkan!'); closeModalPotensi(); loadDataPotensi(); }); }
 }
+function deletePotensi(key) { if (!confirm('Hapus data ini?')) return; database.ref('dataPotensi/' + key).remove().then(() => { alert('✅ Dihapus!'); loadDataPotensi(); }); }
+function closeModalPotensi() { document.getElementById('modalPotensi').classList.remove('active'); }
+document.getElementById('modalPotensi').addEventListener('click', function(e) { if (e.target === this) closeModalPotensi(); });
 
-function deletePotensi(key) {
-  if (!confirm('Apakah Anda yakin ingin menghapus data ini?')) return;
-  database.ref('dataPotensi/' + key).remove().then(() => {
-    alert('✅ Data potensi berhasil dihapus!');
-    loadDataPotensi();
-  });
-}
-
-function closeModalPotensi() {
-  document.getElementById('modalPotensi').classList.remove('active');
-}
-
-document.getElementById('modalPotensi').addEventListener('click', function(e) {
-  if (e.target === this) closeModalPotensi();
-});
-
-// ====== VISI MISI ======
+// ====== 8. VISI MISI ======
 function simpanVisiMisi() {
   const data = { visi: document.getElementById('visiText').value.trim(), misi: document.getElementById('misiText').value.trim() };
   if (!data.visi || !data.misi) return alert('❌ Visi dan Misi wajib diisi!');
   database.ref('visiMisi').set(data).then(() => alert('✅ Visi & Misi berhasil disimpan!'));
 }
 function loadVisiMisi() {
-  database.ref('visiMisi').once('value').then(s => {
-    const d = s.val() || {};
-    document.getElementById('visiText').value = d.visi || '';
-    document.getElementById('misiText').value = d.misi || '';
+  database.ref('visiMisi').once('value').then(s => { const d = s.val() || {}; document.getElementById('visiText').value = d.visi || ''; document.getElementById('misiText').value = d.misi || ''; });
+}
+
+// ====== 9. KONTAK ======
+function simpanKontak() {
+  const data = { alamat: document.getElementById('kontakAlamat').value, telepon1: document.getElementById('kontakTelepon1').value, telepon2: document.getElementById('kontakTelepon2').value, telepon3: document.getElementById('kontakTelepon3').value, email: document.getElementById('kontakEmail').value, mapEmbedUrl: document.getElementById('kontak-map-embed').value };
+  database.ref('kontak').set(data).then(() => alert('✅ Kontak berhasil disimpan!'));
+}
+function loadKontak() {
+  database.ref('kontak').on('value', (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+      document.getElementById('kontakAlamat').value = data.alamat || '';
+      document.getElementById('kontakTelepon1').value = data.telepon1 || '';
+      document.getElementById('kontakTelepon2').value = data.telepon2 || '';
+      document.getElementById('kontakTelepon3').value = data.telepon3 || '';
+      document.getElementById('kontakEmail').value = data.email || '';
+      document.getElementById('kontak-map-embed').value = data.mapEmbedUrl || '';
+    }
   });
 }
 
-// ====== KONTAK ======
-function simpanKontak() {
-    const data = {
-        alamat: document.getElementById('kontakAlamat').value,
-        telepon1: document.getElementById('kontakTelepon1').value,
-        telepon2: document.getElementById('kontakTelepon2').value,
-        telepon3: document.getElementById('kontakTelepon3').value,
-        email: document.getElementById('kontakEmail').value,
-        mapEmbedUrl: document.getElementById('kontak-map-embed').value  // ✅ PERBAIKI ID
-    };
-    database.ref('kontak').set(data).then(() => {
-        alert('✅ Kontak berhasil disimpan!');  // ✅ ALERT MUNCUL
-    });
-}
-
-function loadKontak() {
-    database.ref('kontak').on('value', (snapshot) => {
-        const data = snapshot.val();
-        if (data) {
-            document.getElementById('kontakAlamat').value = data.alamat || '';
-            document.getElementById('kontakTelepon1').value = data.telepon1 || '';
-            document.getElementById('kontakTelepon2').value = data.telepon2 || '';
-            document.getElementById('kontakTelepon3').value = data.telepon3 || '';
-            document.getElementById('kontakEmail').value = data.email || '';
-            document.getElementById('kontak-map-embed').value = data.mapEmbedUrl || '';  // ✅ PERBAIKI ID
-        }
-    });
-}
-
-// ====== BERITA (CRUD) ======
-let editModeBerita = false;
+// ====== 10. BERITA (HANYA 1 BLOK, TANPA DUPLIKASI) ======
+var editModeBerita = false;
 function simpanBerita() {
   const judul = document.getElementById('beritaJudul').value.trim();
   const isi = document.getElementById('beritaIsi').value.trim();
@@ -790,7 +448,12 @@ function simpanBerita() {
   if (editModeBerita) {
     database.ref('berita/' + document.getElementById('beritaEditKey').value).update(data).then(() => { alert('✅ Berita berhasil diupdate!'); resetFormBerita(); tampilkanBerita(); });
   } else {
-    database.ref('berita').push(data).then(() => { alert('✅ Berita berhasil disimpan!'); resetFormBerita(); tampilkanBerita(); });
+    database.ref('berita').push(data).then((ref) => {
+      const link = PUBLIC_URL + '?news=' + ref.key;
+      alert('✅ Berita berhasil disimpan!\n\n🔗 Link Berita:\n' + link + '\n\nLink ini bisa dibagikan via WhatsApp.');
+      resetFormBerita();
+      tampilkanBerita();
+    });
   }
 }
 function editBerita(key) {
@@ -820,23 +483,25 @@ function tampilkanBerita() {
     const data = s.val() || {};
     const list = document.getElementById('listBerita');
     if (Object.keys(data).length === 0) { list.innerHTML = '<p style="text-align:center;color:#999;padding:20px;">Belum ada berita.</p>'; return; }
-    list.innerHTML = Object.entries(data).map(([key, b]) => `
-      <div class="data-item">
-        ${b.gambar ? `<img src="${b.gambar}" onerror="this.style.display='none'">` : '<div style="width:60px;height:60px;background:#ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;">📰</div>'}
-        <div class="data-item-info"><strong>${b.judul}</strong><small>📅 ${b.tanggal || '-'}</small></div>
-        <div class="btn-group">
-          <button class="btn-warning" onclick="editBerita('${key}')">✏️</button>
-          <button class="btn-danger" onclick="hapusBerita('${key}')">🗑️</button>
-        </div>
-      </div>`).join('');
+    let html = '';
+    Object.entries(data).forEach(function(entry) {
+      const key = entry[0];
+      const b = entry[1];
+      const gambarHTML = b.gambar ? '<img src="' + b.gambar + '" onerror="this.style.display=\'none\'">' : '<div style="width:60px;height:60px;background:#ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;">📰</div>';
+      html += '<div class="data-item">' + gambarHTML + '<div class="data-item-info"><strong>' + b.judul + '</strong><small>📅 ' + (b.tanggal || '-') + ' | 🔑 ID: <code style="background:#e5e7eb;padding:2px 6px;border-radius:4px;font-size:0.8rem;">' + key + '</code></small></div><div class="btn-group"><button class="btn-warning" onclick="editBerita(\'' + key + '\')">✏️</button><button class="btn-danger" onclick="hapusBerita(\'' + key + '\')">🗑️</button><button class="btn-success" onclick="salinLinkBerita(\'' + key + '\')" title="Salin Link untuk WhatsApp">🔗</button></div></div>';
+    });
+    list.innerHTML = html;
   });
 }
-function hapusBerita(key) {
-  if (confirm('Hapus berita ini?')) database.ref('berita/' + key).remove().then(tampilkanBerita);
+function hapusBerita(key) { if (confirm('Hapus berita ini?')) database.ref('berita/' + key).remove().then(tampilkanBerita); }
+function salinLinkBerita(key) {
+  const link = PUBLIC_URL + '?news=' + key;
+  navigator.clipboard.writeText(link).then(() => { alert('✅ Link disalin!\n\n' + link + '\n\nPaste di WhatsApp.'); })
+  .catch(() => { const t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('✅ Link disalin: ' + link); });
 }
 
-// ====== GALERI (CRUD) ======
-let editModeGaleri = false;
+// ====== 11. GALERI ======
+var editModeGaleri = false;
 function simpanGaleri() {
   const jenis = document.getElementById('galeriJenis').value;
   const kategori = document.getElementById('galeriKategori').value;
@@ -848,11 +513,8 @@ function simpanGaleri() {
   if (judul.length > 80) return alert('❌ Judul kegiatan terlalu panjang! Maksimal 80 karakter.');
   if (deskripsi.length > 500) return alert('❌ Deskripsi terlalu panjang! Maksimal 500 karakter.');
   const data = { jenis, kategori, judul, tanggal, url, deskripsi };
-  if (editModeGaleri) {
-    database.ref('galeri/' + document.getElementById('galeriEditKey').value).update(data).then(() => { alert('✅ Galeri berhasil diupdate!'); resetFormGaleri(); tampilkanGaleri(); });
-  } else {
-    database.ref('galeri').push(data).then(() => { alert('✅ Galeri berhasil disimpan!'); resetFormGaleri(); tampilkanGaleri(); });
-  }
+  if (editModeGaleri) { database.ref('galeri/' + document.getElementById('galeriEditKey').value).update(data).then(() => { alert('✅ Galeri diupdate!'); resetFormGaleri(); tampilkanGaleri(); }); }
+  else { database.ref('galeri').push(data).then(() => { alert('✅ Galeri disimpan!'); resetFormGaleri(); tampilkanGaleri(); }); }
 }
 function editGaleri(key) {
   database.ref('galeri/' + key).once('value').then(s => {
@@ -883,23 +545,20 @@ function tampilkanGaleri() {
     const data = s.val() || {};
     const list = document.getElementById('listGaleri');
     if (Object.keys(data).length === 0) { list.innerHTML = '<p style="text-align:center;color:#999;padding:20px;">Belum ada galeri.</p>'; return; }
-    list.innerHTML = Object.entries(data).map(([key, g]) => `
-      <div class="data-item">
-        ${g.jenis === 'foto' ? `<img src="${g.url}" onerror="this.style.display='none'">` : '<div style="width:60px;height:60px;background:#ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎥</div>'}
-        <div class="data-item-info"><strong>${g.judul}</strong><small>📁 ${g.kategori} | 📅 ${g.tanggal || '-'}</small></div>
-        <div class="btn-group">
-          <button class="btn-warning" onclick="editGaleri('${key}')">️</button>
-          <button class="btn-danger" onclick="hapusGaleri('${key}')">🗑️</button>
-        </div>
-      </div>`).join('');
+    let html = '';
+    Object.entries(data).forEach(function(entry) {
+      const key = entry[0];
+      const g = entry[1];
+      const gambarHTML = g.jenis === 'foto' ? '<img src="' + g.url + '" onerror="this.style.display=\'none\'">' : '<div style="width:60px;height:60px;background:#ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎥</div>';
+      html += '<div class="data-item">' + gambarHTML + '<div class="data-item-info"><strong>' + g.judul + '</strong><small>📁 ' + g.kategori + ' | 📅 ' + (g.tanggal || '-') + '</small></div><div class="btn-group"><button class="btn-warning" onclick="editGaleri(\'' + key + '\')">✏️</button><button class="btn-danger" onclick="hapusGaleri(\'' + key + '\')">🗑️</button></div></div>';
+    });
+    list.innerHTML = html;
   });
 }
-function hapusGaleri(key) {
-  if (confirm('Hapus galeri ini?')) database.ref('galeri/' + key).remove().then(tampilkanGaleri);
-}
+function hapusGaleri(key) { if (confirm('Hapus galeri ini?')) database.ref('galeri/' + key).remove().then(tampilkanGaleri); }
 
-// ====== APARAT / PEGAWAI (CRUD) ======
-let editModePegawai = false;
+// ====== 12. APARAT / PEGAWAI ======
+var editModePegawai = false;
 function simpanPegawai() {
   const nama = document.getElementById('pegawaiNama').value.trim();
   const jabatan = document.getElementById('pegawaiJabatan').value.trim();
@@ -907,29 +566,18 @@ function simpanPegawai() {
   const fotoInput = document.getElementById('pegawaiFoto');
   const fotoURL = document.getElementById('pegawaiFotoURL').value.trim();
   if (!nama || !jabatan) return alert('❌ Nama dan Jabatan wajib diisi!');
-  const simpanData = (foto) => {
+  const simpanData = function(foto) {
     const data = { nama, jabatan, unit, foto };
-    if (editModePegawai) {
-      database.ref('pegawai/' + document.getElementById('pegawaiEditKey').value).update(data).then(() => { alert('✅ Data aparat berhasil diupdate!'); resetFormPegawai(); tampilkanPegawai(); });
-    } else {
-      database.ref('pegawai').push(data).then(() => { alert('✅ Aparat berhasil ditambahkan!'); resetFormPegawai(); tampilkanPegawai(); });
-    }
+    if (editModePegawai) { database.ref('pegawai/' + document.getElementById('pegawaiEditKey').value).update(data).then(() => { alert('✅ Data aparat diupdate!'); resetFormPegawai(); tampilkanPegawai(); }); }
+    else { database.ref('pegawai').push(data).then(() => { alert('✅ Aparat ditambahkan!'); resetFormPegawai(); tampilkanPegawai(); }); }
   };
-  if (fotoURL && fotoURL.startsWith('http')) {
-    simpanData(fotoURL);
-  } else if (fotoInput.files && fotoInput.files[0]) {
+  if (fotoURL && fotoURL.startsWith('http')) { simpanData(fotoURL); }
+  else if (fotoInput.files && fotoInput.files[0]) {
     const file = fotoInput.files[0];
     if (file.size > 500 * 1024) { alert('❌ Ukuran file maksimal 500KB!'); return; }
-    if (confirm('⚠️ PERINGATAN:\n\nFoto akan disimpan sebagai base64 yang BERAT dan MEMPERLAMBAT website.\n\nSangat disarankan:\n1. Upload foto ke Cloudinary (gratis)\n2. Copy URL-nya\n3. Paste di field "URL Foto"\n\nLanjutkan simpan sebagai base64?')) {
-      const reader = new FileReader();
-      reader.onload = (e) => simpanData(e.target.result);
-      reader.readAsDataURL(file);
-    }
-  } else if (editModePegawai) {
-    database.ref('pegawai/' + document.getElementById('pegawaiEditKey').value).once('value').then(s => simpanData(s.val().foto || ''));
-  } else {
-    simpanData('');
-  }
+    if (confirm('⚠️ Foto disimpan sebagai base64 (berat). Disarankan pakai URL Cloudinary.\n\nLanjutkan?')) { const reader = new FileReader(); reader.onload = (e) => simpanData(e.target.result); reader.readAsDataURL(file); }
+  } else if (editModePegawai) { database.ref('pegawai/' + document.getElementById('pegawaiEditKey').value).once('value').then(s => simpanData(s.val().foto || '')); }
+  else { simpanData(''); }
 }
 function editPegawai(key) {
   database.ref('pegawai/' + key).once('value').then(s => {
@@ -960,20 +608,20 @@ function tampilkanPegawai() {
     const data = s.val() || {};
     const list = document.getElementById('listPegawai');
     if (Object.keys(data).length === 0) { list.innerHTML = '<p style="text-align:center;color:#999;padding:20px;">Belum ada data aparat.</p>'; return; }
-    list.innerHTML = Object.entries(data).map(([key, p]) => {
+    let html = '';
+    Object.entries(data).forEach(function(entry) {
+      const key = entry[0];
+      const p = entry[1];
       const initial = (p.nama || '?').charAt(0).toUpperCase();
-      const avatar = (p.foto && p.foto.startsWith('http')) 
-        ? `<img src="${p.foto}" onerror="this.outerHTML='<div style=\\'width:60px;height:60px;border-radius:50%;background:#1e3a8a;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;\\'>${initial}</div>'">`
-        : `<div style="width:60px;height:60px;border-radius:50%;background:#1e3a8a;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;">${initial}</div>`;
-      return `<div class="data-item">${avatar}<div class="data-item-info"><strong>${p.nama}</strong><small>${p.jabatan}${p.unit ? ' - ' + p.unit : ''}</small></div><div class="btn-group"><button class="btn-warning" onclick="editPegawai('${key}')">✏️</button><button class="btn-danger" onclick="hapusPegawai('${key}')">🗑️</button></div></div>`;
-    }).join('');
+      const avatar = (p.foto && p.foto.startsWith('http')) ? '<img src="' + p.foto + '" onerror="this.outerHTML=\'<div style=\\\'width:60px;height:60px;border-radius:50%;background:#1e3a8a;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;\\\'>' + initial + '</div>\'">' : '<div style="width:60px;height:60px;border-radius:50%;background:#1e3a8a;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;">' + initial + '</div>';
+      html += '<div class="data-item">' + avatar + '<div class="data-item-info"><strong>' + p.nama + '</strong><small>' + p.jabatan + (p.unit ? ' - ' + p.unit : '') + '</small></div><div class="btn-group"><button class="btn-warning" onclick="editPegawai(\'' + key + '\')">✏️</button><button class="btn-danger" onclick="hapusPegawai(\'' + key + '\')">🗑️</button></div></div>';
+    });
+    list.innerHTML = html;
   });
 }
-function hapusPegawai(key) {
-  if (confirm('Hapus aparat ini?')) database.ref('pegawai/' + key).remove().then(tampilkanPegawai);
-}
+function hapusPegawai(key) { if (confirm('Hapus aparat ini?')) database.ref('pegawai/' + key).remove().then(tampilkanPegawai); }
 
-// ====== SAMBUTAN LURAH ======
+// ====== 13. SAMBUTAN LURAH ======
 function simpanSambutan() {
   const nama = document.getElementById('sambutanNama').value.trim();
   const jabatan = document.getElementById('sambutanJabatan').value.trim();
@@ -982,23 +630,13 @@ function simpanSambutan() {
   const fotoURL = document.getElementById('sambutanFotoURL').value.trim();
   if (!nama) return alert('❌ Nama Lurah wajib diisi!');
   if (!teks) return alert('❌ Teks sambutan wajib diisi!');
-  const simpanData = (foto) => {
-    const data = { nama, jabatan: jabatan || 'Lurah Balantang', teks, foto };
-    database.ref('sambutan').set(data).then(() => alert('✅ Sambutan Lurah berhasil disimpan!'));
-  };
-  if (fotoURL && fotoURL.startsWith('http')) {
-    simpanData(fotoURL);
-  } else if (fotoInput.files && fotoInput.files[0]) {
+  const simpanData = function(foto) { const data = { nama, jabatan: jabatan || 'Lurah Balantang', teks, foto }; database.ref('sambutan').set(data).then(() => alert('✅ Sambutan Lurah disimpan!')); };
+  if (fotoURL && fotoURL.startsWith('http')) { simpanData(fotoURL); }
+  else if (fotoInput.files && fotoInput.files[0]) {
     const file = fotoInput.files[0];
     if (file.size > 500 * 1024) { alert('❌ Ukuran file maksimal 500KB!'); return; }
-    if (confirm('⚠️ Foto akan disimpan sebagai base64. Disarankan upload ke Cloudinary untuk performa lebih baik.\n\nLanjutkan?')) {
-      const reader = new FileReader();
-      reader.onload = (e) => simpanData(e.target.result);
-      reader.readAsDataURL(file);
-    }
-  } else {
-    database.ref('sambutan').once('value').then(s => { const existing = s.val() || {}; simpanData(existing.foto || ''); });
-  }
+    if (confirm('⚠️ Foto base64 (berat). Disarankan pakai URL Cloudinary.\n\nLanjutkan?')) { const reader = new FileReader(); reader.onload = (e) => simpanData(e.target.result); reader.readAsDataURL(file); }
+  } else { database.ref('sambutan').once('value').then(s => { const existing = s.val() || {}; simpanData(existing.foto || ''); }); }
 }
 function loadSambutan() {
   database.ref('sambutan').once('value').then(s => {
@@ -1011,13 +649,16 @@ function loadSambutan() {
   });
 }
 
-// ====== INISIALISASI COUNTER SAAT HALAMAN DIMUAT ======
-window.addEventListener('DOMContentLoaded', () => {
+// ====== 14. INISIALISASI ======
+window.addEventListener('DOMContentLoaded', function() {
   buatCounter('beritaJudul', 100);
   buatCounter('beritaIsi', 10000);
   buatCounter('galeriJudul', 80);
   buatCounter('galeriDeskripsi', 500);
-  
+  const cb = document.getElementById('showPassword');
+  if (cb) cb.addEventListener('change', window.togglePassword);
+  document.getElementById('password').addEventListener('keydown', function(e) { if (e.key === 'Enter') login(); });
+  document.getElementById('username').addEventListener('keydown', function(e) { if (e.key === 'Enter') login(); });
   if (sessionStorage.getItem('isLoggedIn') === 'true') {
     document.getElementById('loginPage').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
