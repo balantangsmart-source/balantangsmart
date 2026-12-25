@@ -1496,44 +1496,54 @@ database.ref('visiMisi').on('value', (snapshot) => {
 });
 
 // ====== LOAD APARAT DENGAN KLIK UNTUK KEGIATAN ======
-let aparatDataArray = [];
+var aparatDataArray = [];
+
+function escapeAttr(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
 
 database.ref('pegawai').on('value', (snapshot) => {
   const data = snapshot.val() || {};
-  aparatDataArray = Object.values(data);
+  // PENTING: pakai Object.entries agar KEY Firebase tersimpan
+  aparatDataArray = Object.entries(data).map(function(e) { return { key: e[0], ...e[1] }; });
   const pegawaiGrid = document.getElementById('pegawaiGrid');
-  
+
   if (aparatDataArray.length === 0) {
     pegawaiGrid.innerHTML = '<div class="empty-state">Belum ada data aparat.</div>';
     return;
   }
-  
-  pegawaiGrid.innerHTML = aparatDataArray.map((p, index) => {
-    const initial = (p.nama || '?').charAt(0).toUpperCase();
+
+  pegawaiGrid.innerHTML = aparatDataArray.map(function(p) {
+    const initial = escapeAttr((p.nama || '?').charAt(0).toUpperCase());
+    const safeNama = escapeAttr(p.nama || 'Nama tidak tersedia');
+    const safeJabatan = escapeAttr(p.jabatan || '-');
+    const safeUnit = escapeAttr(p.unit || '');
     let avatarHTML = '';
     const hasFoto = p.foto && p.foto.trim() !== '';
     const isUrl = hasFoto && (p.foto.startsWith('http://') || p.foto.startsWith('https://'));
     const isBase64 = hasFoto && p.foto.startsWith('data:image');
-    
     if (isUrl || isBase64) {
-      avatarHTML = `<div class="pegawai-avatar-wrapper">
-        <img src="${p.foto}" alt="${p.nama}" class="pegawai-foto" loading="lazy" 
-             onerror="this.classList.add('error'); if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" 
-             onload="if(this.nextElementSibling) this.nextElementSibling.style.display='none';">
-        <div class="avatar" style="display:none;">${initial}</div>
-      </div>`;
+      avatarHTML = '<div class="pegawai-avatar-wrapper"><img src="' + p.foto + '" alt="' + safeNama + '" class="pegawai-foto" loading="lazy" onerror="this.classList.add(\'error\'); if(this.nextElementSibling) this.nextElementSibling.style.display=\'flex\';" onload="if(this.nextElementSibling) this.nextElementSibling.style.display=\'none\';"><div class="avatar" style="display:none;">' + initial + '</div></div>';
     } else {
-      avatarHTML = `<div class="pegawai-avatar-wrapper"><div class="avatar">${initial}</div></div>`;
+      avatarHTML = '<div class="pegawai-avatar-wrapper"><div class="avatar">' + initial + '</div></div>';
     }
-    
-    return `<div class="pegawai-card" onclick="openAparatKegiatan(${index})">
-      ${avatarHTML}
-      <h4>${p.nama || 'Nama tidak tersedia'}</h4>
-      <p><strong>${p.jabatan || '-'}</strong></p>
-      <p>${p.unit || ''}</p>
-      <div class="view-hint">📸 Klik untuk lihat kegiatan</div>
-    </div>`;
+    // Pakai data-key (BUKAN onclick inline) -> kebal koma/gelar
+    return '<div class="pegawai-card" data-key="' + escapeAttr(p.key) + '">' + avatarHTML +
+      '<h4>' + safeNama + '</h4><p><strong>' + safeJabatan + '</strong></p><p>' + safeUnit + '</p>' +
+      '<div class="view-hint">📸 Klik untuk lihat kegiatan</div></div>';
   }).join('');
+
+  // Pasang listener via addEventListener (aman untuk semua karakter nama)
+  setTimeout(function() {
+    document.querySelectorAll('#pegawaiGrid .pegawai-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var k = this.getAttribute('data-key');
+        if (k) openAparatKegiatan(k);
+      });
+    });
+  }, 60);
 });
 
 database.ref('sambutan').on('value', (snapshot) => {
@@ -2073,77 +2083,48 @@ initGalleryCarousel();
 console.log('✅ Website Balantang Smart siap!');
 
 // ====== MODAL KEGIATAN APARAT ======
-let aparatKegiatanData = [];
-let aparatKegiatanIndex = 0;
-let currentAparatId = null;
+var aparatKegiatanData = [];
+var aparatKegiatanIndex = 0;
+var currentAparatId = null;
 
-function openAparatKegiatan(aparatIndex) {
-  const aparat = aparatDataArray[aparatIndex];
-  if (!aparat) return;
-  
-  // Simpan ID aparat (gunakan nama sebagai ID jika tidak ada ID unik)
-  currentAparatId = aparat.nama ? aparat.nama.replace(/\s+/g, '_').toLowerCase() : 'aparat_' + aparatIndex;
-  
+function openAparatKegiatan(key) {
+  const aparat = aparatDataArray.find(function(a) { return a.key === key; });
+  if (!aparat) { console.warn('Aparat tidak ditemukan, key:', key); return; }
+  currentAparatId = key; // pakai KEY Firebase (sama seperti admin)
   document.getElementById('aparatKegiatanNama').textContent = aparat.nama || 'Nama tidak tersedia';
-  document.getElementById('aparatKegiatanJabatan').textContent = aparat.jabatan || '-';
-  
-  // Load kegiatan dari Firebase
-  loadAparatKegiatan(currentAparatId);
-  
+  document.getElementById('aparatKegiatanJabatan').textContent = (aparat.jabatan || '-') + (aparat.unit ? ' - ' + aparat.unit : '');
   document.getElementById('aparatKegiatanModal').classList.add('active');
   document.body.style.overflow = 'hidden';
+  loadAparatKegiatan(currentAparatId);
 }
 
 function loadAparatKegiatan(aparatId) {
   const track = document.getElementById('aparatKegiatanTrack');
   const dots = document.getElementById('aparatKegiatanDots');
-  
-  track.innerHTML = '<div style="text-align:center;padding:40px;color:#888;">Memuat data...</div>';
+  track.innerHTML = '<div style="min-width:100%;text-align:center;padding:40px;color:#888;">Memuat data...</div>';
   dots.innerHTML = '';
   aparatKegiatanData = [];
   aparatKegiatanIndex = 0;
-  
-  database.ref('aparatKegiatan/' + aparatId).once('value').then(snapshot => {
-    const data = snapshot.val() || {};
-    aparatKegiatanData = Object.entries(data).map(([key, value]) => ({
-      key,
-      ...value
-    }));
-    
-    // Sort by tanggal (terbaru dulu)
-    aparatKegiatanData.sort((a, b) => new Date(b.tanggal || 0) - new Date(a.tanggal || 0));
-    
+
+  database.ref('aparatKegiatan/' + aparatId).once('value').then(function(snap) {
+    const data = snap.val() || {};
+    aparatKegiatanData = Object.entries(data).map(function(e) { return { key: e[0], ...e[1] }; });
+    aparatKegiatanData.sort(function(a, b) { return new Date(b.tanggal || 0) - new Date(a.tanggal || 0); });
+
     if (aparatKegiatanData.length === 0) {
-      track.innerHTML = `
-        <div class="aparat-kegiatan-empty">
-          <div class="icon">📷</div>
-          <h4>Belum ada foto kegiatan</h4>
-          <p>Foto kegiatan untuk aparat ini belum ditambahkan.</p>
-        </div>`;
+      track.innerHTML = '<div style="min-width:100%;text-align:center;padding:60px;color:#888;"><div style="font-size:4rem;margin-bottom:15px;">📷</div><h4 style="color:#1e3c72;margin-bottom:8px;">Belum ada foto kegiatan</h4><p style="color:#888;">Foto kegiatan untuk aparat ini belum ditambahkan.</p></div>';
       return;
     }
-    
-    // Render slides
-    track.innerHTML = aparatKegiatanData.map(item => `
-      <div class="carousel-slide">
-        <img src="${item.foto}" alt="${item.caption || 'Kegiatan'}" loading="lazy" 
-             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2220%22>Gambar tidak tersedia</text></svg>';">
-        <div class="carousel-caption">
-          <h4>${item.caption || 'Kegiatan'}</h4>
-          <p class="tanggal">📅 ${item.tanggal || '-'}</p>
-        </div>
-      </div>
-    `).join('');
-    
-    // Render dots
-    dots.innerHTML = aparatKegiatanData.map((_, i) => 
-      `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToAparatKegiatan(${i})"></div>`
-    ).join('');
-    
+    track.innerHTML = aparatKegiatanData.map(function(item) {
+      return '<div class="carousel-slide"><img src="' + item.foto + '" alt="' + escapeAttr(item.caption || 'Kegiatan') + '" loading="lazy"><div class="carousel-caption"><h4>' + escapeAttr(item.caption || 'Kegiatan') + '</h4><p class="tanggal">📅 ' + (item.tanggal || '-') + '</p></div></div>';
+    }).join('');
+    dots.innerHTML = aparatKegiatanData.map(function(_, i) {
+      return '<div class="dot ' + (i === 0 ? 'active' : '') + '" onclick="goToAparatKegiatan(' + i + ')"></div>';
+    }).join('');
     updateAparatKegiatanPosition();
-  }).catch(error => {
-    console.error('Error loading kegiatan:', error);
-    track.innerHTML = '<div class="aparat-kegiatan-empty"><div class="icon">⚠️</div><p>Gagal memuat data</p></div>';
+  }).catch(function(err) {
+    track.innerHTML = '<div style="min-width:100%;text-align:center;padding:60px;color:#888;"><div style="font-size:4rem;margin-bottom:15px;">⚠️</div><p>Gagal memuat data</p></div>';
+    console.error(err);
   });
 }
 
@@ -2153,31 +2134,26 @@ function moveAparatKegiatan(direction) {
   updateAparatKegiatanPosition();
   updateAparatKegiatanDots();
 }
-
 function goToAparatKegiatan(index) {
   aparatKegiatanIndex = index;
   updateAparatKegiatanPosition();
   updateAparatKegiatanDots();
 }
-
 function updateAparatKegiatanPosition() {
   const track = document.getElementById('aparatKegiatanTrack');
-  if (!track) return;
-  track.style.transform = `translateX(-${aparatKegiatanIndex * 100}%)`;
+  if (track) track.style.transform = 'translateX(-' + (aparatKegiatanIndex * 100) + '%)';
 }
-
 function updateAparatKegiatanDots() {
-  const dots = document.querySelectorAll('#aparatKegiatanDots .dot');
-  dots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === aparatKegiatanIndex);
+  document.querySelectorAll('#aparatKegiatanDots .dot').forEach(function(d, i) {
+    d.classList.toggle('active', i === aparatKegiatanIndex);
   });
 }
-
 function closeAparatKegiatanModal() {
   document.getElementById('aparatKegiatanModal').classList.remove('active');
   document.body.style.overflow = 'auto';
   aparatKegiatanData = [];
   aparatKegiatanIndex = 0;
+  currentAparatId = null;
 }
 
 // Keyboard navigation
