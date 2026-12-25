@@ -1259,14 +1259,28 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
   <div class="kontak-card" id="kontakCard">Memuat informasi kontak...</div>
 </section>
 
+<!-- 🔥 GANTI: Modal Berita dengan tombol Share -->
 <div class="berita-modal" id="beritaModal" onclick="if(event.target === this) closeBeritaModal()">
   <div class="berita-modal-content">
-    <button class="berita-modal-close" onclick="closeBeritaModal()"></button>
+    <button class="berita-modal-close" onclick="closeBeritaModal()">✕</button>
     <img id="beritaModalImage" src="" alt="" class="berita-modal-image" style="display: none;">
     <div class="berita-modal-body">
       <div class="berita-modal-date" id="beritaModalDate"></div>
       <h2 class="berita-modal-title" id="beritaModalTitle"></h2>
       <div class="berita-modal-text" id="beritaModalText"></div>
+      
+      <!-- 🔥 BARU: Tombol Bagikan -->
+      <div style="margin-top:20px; padding-top:15px; border-top:1px solid #eee; display:flex; gap:10px; flex-wrap:wrap;">
+        <a id="btnShareWA" href="#" target="_blank" 
+           style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#25D366;color:white;border-radius:25px;text-decoration:none;font-weight:600;font-size:0.9rem;box-shadow:0 3px 10px rgba(37,211,102,0.3);">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;filter:brightness(0) invert(1);">
+          Bagikan via WhatsApp
+        </a>
+        <button onclick="salinLinkBerita()" 
+           style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#1e3c72;color:white;border:none;border-radius:25px;font-weight:600;font-size:0.9rem;cursor:pointer;box-shadow:0 3px 10px rgba(30,60,114,0.3);">
+          🔗 Salin Link
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -1644,11 +1658,11 @@ async function initLayananTicker() {
     if (!data || Object.keys(data).length === 0) {
       console.log('⚠️ Tidak ada data layanan, menggunakan default...');
       const defaultLayanan = [
-        { icon: '📋', text: 'Pelayanan Administrasi Kependudukan', order: 1 },
-        { icon: '📄', text: 'Pengurusan Surat Keterangan', order: 2 },
-        { icon: '💼', text: 'Layanan BPJS & Bantuan Sosial', order: 3 },
-        { icon: '🏠', text: 'Pengurusan IMB & Tanah', order: 4 },
-        { icon: '', text: 'Akta Kelahiran & Kematian', order: 5 },
+        { icon: '📋', text: 'Website Balantang Smart', order: 1 },
+        { icon: '📄', text: 'Aplikasi E-MAHISIK', order: 2 },
+        { icon: '💼', text: 'Aplikasi SIKADER', order: 3 },
+        { icon: '🏠', text: 'Aplikasi ARDIKEL+', order: 4 },
+        { icon: '', text: 'REGISTER SURAT ONLINE', order: 5 },
         { icon: '⏰', text: 'Jam Layanan: Senin-Jumat 08:00-16:00', order: 6 }
       ];
       
@@ -1709,34 +1723,94 @@ if (document.readyState === 'loading') {
   initLayananTicker();
 }
 // ====== BERITA - DATA GLOBAL ======
+// 🔥 GANTI: Simpan key Firebase bersama data
 let beritaDataArray = [];
+let beritaKeysArray = [];  // 🔥 BARU: array key unik
 let beritaCarouselIndex = 0;
+let currentBeritaKey = null; // 🔥 BARU: key berita yang sedang dibuka
 
-// ====== LOAD BERITA ======
+// 🔥 GANTI: Load berita dengan menyimpan KEY
 database.ref('berita').on('value', (snapshot) => {
   const data = snapshot.val() || {};
-  beritaDataArray = Object.values(data).reverse();
+  const entries = Object.entries(data).reverse();
+  beritaKeysArray = entries.map(([key]) => key);
+  beritaDataArray = entries.map(([, value]) => value);
   console.log('📰 Total berita dimuat:', beritaDataArray.length);
   updateNewsTicker();
   initNewsCarousel();
+  // 🔥 BARU: Cek URL parameter setelah data loaded
+  cekParameterNews();
 });
 
+// 🔥 BARU: Deteksi ?news=KEY dari URL
+function cekParameterNews() {
+  const params = new URLSearchParams(window.location.search);
+  const newsKey = params.get('news');
+  if (!newsKey) return;
+  
+  const index = beritaKeysArray.indexOf(newsKey);
+  if (index !== -1) {
+    // Scroll ke section berita lalu buka modal
+    setTimeout(() => {
+      const newsSection = document.getElementById('news');
+      if (newsSection) newsSection.scrollIntoView({ behavior: 'smooth' });
+      openBeritaModal(index);
+    }, 500);
+  } else {
+    console.warn('⚠️ Key berita tidak ditemukan:', newsKey);
+  }
+}
+
 // ====== MODAL BERITA ======
+// 🔥 GANTI: openBeritaModal dengan tombol share
 window.openBeritaModal = function(index) {
   const berita = beritaDataArray[index];
   if (!berita) return;
+  
+  currentBeritaKey = beritaKeysArray[index]; // 🔥 BARU
+  
   const modal = document.getElementById('beritaModal');
   const image = document.getElementById('beritaModalImage');
-  if (isValidUrl(berita.gambar)) { image.src = berita.gambar; image.style.display = 'block'; } else { image.style.display = 'none'; }
-  document.getElementById('beritaModalDate').textContent = berita.tanggal ? ' ' + berita.tanggal : '';
+  if (isValidUrl(berita.gambar)) { 
+    image.src = berita.gambar; 
+    image.style.display = 'block'; 
+  } else { 
+    image.style.display = 'none'; 
+  }
+  document.getElementById('beritaModalDate').textContent = berita.tanggal ? '📅 ' + berita.tanggal : '';
   document.getElementById('beritaModalTitle').textContent = berita.judul;
   document.getElementById('beritaModalText').textContent = berita.isi || 'Tidak ada isi berita.';
+  
+  // 🔥 BARU: Set link share
+  const shareUrl = window.location.origin + window.location.pathname + '?news=' + currentBeritaKey;
+  const shareText = encodeURIComponent('📰 ' + berita.judul + '\n\n' + shareUrl);
+  document.getElementById('btnShareWA').href = 'https://wa.me/?text=' + shareText;
+  
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
 };
+
 window.closeBeritaModal = function() {
   document.getElementById('beritaModal').classList.remove('active');
   document.body.style.overflow = 'auto';
+  currentBeritaKey = null;
+};
+
+// 🔥 BARU: Fungsi salin link
+window.salinLinkBerita = function() {
+  if (!currentBeritaKey) return;
+  const link = window.location.origin + window.location.pathname + '?news=' + currentBeritaKey;
+  navigator.clipboard.writeText(link).then(() => {
+    alert('✅ Link berhasil disalin!\n\n' + link);
+  }).catch(() => {
+    const temp = document.createElement('input');
+    temp.value = link;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    alert('✅ Link disalin: ' + link);
+  });
 };
 
 // ====== RUNNING TEXT BERITA ======
