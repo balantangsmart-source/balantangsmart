@@ -6,11 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>Balantang Smart - Kelurahan Digital</title>
-
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
 body { background: #f4f7fb; color: #333; line-height: 1.6; overflow-x: hidden; }
@@ -18,7 +15,6 @@ html, body { overflow-x: hidden !important; width: 100% !important; max-width: 1
 section, .navbar, .hero, .stats, footer { max-width: 100vw !important; overflow-x: hidden !important; }
 a { text-decoration: none; color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
-
 .navbar { background: linear-gradient(90deg, #1e3c72, #2a5298); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
 .navbar h1 { font-size: 1.1rem; display: flex; align-items: center; flex-wrap: wrap; }
 .navbar nav { display: flex; gap: 15px; }
@@ -28,39 +24,32 @@ img { max-width: 100%; height: auto; display: block; }
 .sync-online { background: #27ae60; }
 .sync-offline { background: #e67e22; }
 .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; padding: 5px; }
-
 .layanan-ticker { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; padding: 12px 0; overflow: hidden; position: relative; border-bottom: 3px solid #ffd700; }
 .layanan-ticker-content { display: flex; animation: ticker 30s linear infinite; white-space: nowrap; }
 .layanan-ticker-item { display: inline-flex; align-items: center; margin-right: 50px; font-size: 14px; font-weight: 500; }
 @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 .layanan-ticker:hover .layanan-ticker-content { animation-play-state: paused; }
-
 .hero { background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://res.cloudinary.com/isqzubgm/image/upload/v1788686402/header.png'); background-size: cover; background-position: center; background-repeat: no-repeat; color: white; padding: 60px 20px; text-align: center; min-height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .hero h2 { font-size: 1.6rem; margin-bottom: 15px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
 .hero p { font-size: 0.95rem; margin-bottom: 25px; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); }
 .hero .btn-group { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .hero .btn-group a { display: inline-block; padding: 12px 20px; background: rgba(255, 215, 0, 0.95); color: #1e3c72; border-radius: 30px; font-weight: 600; transition: 0.3s; font-size: 0.9rem; }
-
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 40px 15px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; background: #f4f7fb;}
 .stat-card { background: white; padding: 15px 10px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
 .stat-card h3 { color: #2a5298; font-size: 1.4rem; }
 .stat-card p { color: #666; font-size: 0.75rem; }
-
 section { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
 section h2 { text-align: center; font-size: 1.5rem; color: #1e3c72; margin-bottom: 10px; }
 section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 0.9rem; }
-
 .vm-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
 .vm-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
 .vm-card h3 { color: #2a5298; margin-bottom: 10px; font-size: 1.1rem; }
 .vm-card p { font-size: 0.9rem; line-height: 1.6; }
-
 #visi-misi { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788856283/pantai.png'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; padding: 80px 20px; position: relative; }
 #visi-misi h2 { color: #ffffff !important; text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0,0,0,0.4); font-size: 2.5rem; margin-bottom: 10px; }
 #visi-misi .subtitle { color: #f8f9fa !important; text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9); font-size: 1.1rem; font-weight: 500; }
 #visi-misi .vm-card { background: #ffffff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); border-radius: 15px; transition: transform 0.3s ease; }
 #visi-misi .vm-card:hover { transform: translateY(-5px); }
-
 .perangkat-section { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788858139/bg.jpg') no-repeat center center fixed; background-size: cover; padding: 80px 20px; position: relative; }
 .perangkat-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 20px; background: rgba(255, 255, 255, 0.97); border-radius: 20px; padding: 40px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); }
 .perangkat-photo-wrapper { border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); background: white; border: 4px solid #ffffff; }
@@ -73,11 +62,9 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 .perangkat-info .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5); }
 .perangkat-section h2 { color: #ffffff !important; text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0,0,0,0.5); font-size: 2.5rem; margin-bottom: 10px; }
 .perangkat-section .subtitle { color: #f8f9fa !important; text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.95); font-size: 1.1rem; font-weight: 500; margin-bottom: 40px; }
-
 #gallery { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788866018/ChatGPT_Image_Sep_8_2026_07_09_07_PM.png') no-repeat center center fixed; background-size: cover; padding: 80px 20px; position: relative; }
 #gallery h2 { color: #1a1a1a !important; text-shadow: -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff, 2px 2px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.3); font-size: 2.8rem !important; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px; }
 #gallery .subtitle { color: #222222 !important; text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff, 0 3px 6px rgba(0, 0, 0, 0.2); font-size: 1.15rem !important; font-weight: 600; margin-bottom: 30px; }
-
 .gallery-controls { max-width: 900px; margin: 0 auto 20px; display: flex; flex-direction: column; gap: 10px; }
 .search-box { display: flex; gap: 10px; align-items: center; background: white; padding: 10px 15px; border-radius: 30px; box-shadow: 0 3px 15px rgba(0,0,0,0.08); }
 .search-box input { flex: 1; border: none; outline: none; font-size: 0.9rem; padding: 8px; }
@@ -87,7 +74,6 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 .filter-btn.active, .filter-btn:hover { background: #2a5298; color: white; }
 .filter-group { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .filter-group-label { font-size: 0.85rem; color: #666; align-self: center; margin-right: 5px; }
-
 .carousel-3d-container { position: relative; width: 100%; max-width: 1200px; margin: 40px auto; perspective: 1500px; overflow: hidden; padding: 60px 0; }
 .carousel-3d { position: relative; width: 100%; height: 500px; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .carousel-card { position: absolute; width: 280px; height: 380px; left: 50%; top: 50%; margin-left: -140px; margin-top: -190px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); cursor: pointer; backface-visibility: hidden; }
@@ -98,23 +84,19 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 .carousel-card-content p { color: #555; font-size: 0.85rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .carousel-card .category-badge { position: absolute; top: 10px; left: 10px; background: rgba(255, 215, 0, 0.95); color: #1e3c72; padding: 5px 12px; border-radius: 15px; font-size: 0.75rem; font-weight: 700; z-index: 5; }
 .carousel-card .type-badge { position: absolute; top: 10px; right: 10px; background: rgba(30, 60, 114, 0.95); color: white; padding: 5px 12px; border-radius: 15px; font-size: 0.75rem; font-weight: 700; z-index: 5; }
-
 .carousel-btn { position: absolute !important; top: 50% !important; transform: translateY(-50%) !important; background: rgba(30, 60, 114, 0.95) !important; color: white !important; border: 3px solid white !important; width: 50px !important; height: 50px !important; border-radius: 50% !important; font-size: 1.5rem !important; font-weight: bold !important; cursor: pointer !important; z-index: 9999 !important; transition: all 0.3s ease !important; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5) !important; display: flex !important; align-items: center !important; justify-content: center !important; pointer-events: auto !important; user-select: none !important; }
 .carousel-btn:hover { background: rgba(255, 215, 0, 0.95) !important; color: #1e3c72 !important; transform: translateY(-50%) scale(1.15) !important; box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6) !important; }
 .carousel-btn:active { transform: translateY(-50%) scale(0.95) !important; }
 .carousel-btn-prev { left: 15px !important; }
 .carousel-btn-next { right: 15px !important; }
-
 .carousel-indicators { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 100; }
 .carousel-indicator { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: all 0.3s ease; border: 2px solid rgba(255, 255, 255, 0.8); }
 .carousel-indicator.active { background: #ffd700; transform: scale(1.3); border-color: #ffd700; }
 .carousel-info { text-align: center; margin-top: 20px; color: #1a1a1a; font-size: 0.9rem; font-weight: 600; text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff; }
 .carousel-empty { text-align: center; padding: 60px 20px; color: #1a1a1a; font-size: 1.1rem; font-weight: 600; text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff; }
-
 #news { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788863278/ChatGPT_Image_Sep_8_2026_06_21_05_PM.png') no-repeat center center fixed; background-size: cover; padding: 80px 20px; position: relative; }
 #news h2 { color: #ffffff !important; text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0,0,0,0.7); font-size: 2.8rem !important; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
 #news .subtitle { color: #f8f9fa !important; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.95), 0 0 15px rgba(0,0,0,0.6); font-size: 1.2rem !important; font-weight: 500; margin-bottom: 40px; }
-
 .news-ticker-container { max-width: 1200px; margin: 0 auto 30px; padding: 0 20px; overflow: hidden; background: rgba(0, 0, 0, 0.75) !important; backdrop-filter: blur(10px); border: 2px solid rgba(255, 215, 0, 0.5); border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
 .news-ticker { position: relative; width: 100%; overflow: hidden; padding: 20px 0; }
 .ticker-content { display: flex; animation: scroll-left 30s linear infinite; white-space: nowrap; }
@@ -123,7 +105,6 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 .ticker-item .date { display: block; font-size: 0.8rem; color: #666 !important; margin-top: 5px; font-weight: normal; }
 @keyframes scroll-left { 0% { transform: translateX(-100%); } 100% { transform: translateX(100vw); } }
 .news-ticker:hover .ticker-content { animation-play-state: paused; }
-
 #newsCarouselContainer { perspective: 1500px; overflow: hidden; padding: 60px 0; position: relative; max-width: 1200px; margin: 40px auto; }
 #newsCarousel3d { position: relative; width: 100%; height: 650px; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .news-carousel-card { position: absolute; width: 400px; height: 600px; left: 50%; top: 50%; margin-left: -200px; margin-top: -300px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); cursor: pointer; backface-visibility: hidden; }
@@ -141,7 +122,6 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 #newsCarouselIndicators .carousel-indicator.active { background: #ffd700; transform: scale(1.3); border-color: #ffd700; }
 #newsCarouselInfo { text-align: center; margin-top: 20px; color: #ffffff; font-size: 0.9rem; font-weight: 600; text-shadow: -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000, 1px 1px 0 #000000; }
 .news-carousel-empty { text-align: center; padding: 60px 20px; color: #ffffff; font-size: 1.1rem; font-weight: 600; text-shadow: -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000, 1px 1px 0 #000000; }
-
 .sambutan-section { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788864594/ChatGPT_Image_Sep_8_2026_06_42_59_PM.png') no-repeat center center fixed; background-size: cover; padding: 80px 20px; position: relative; }
 .sambutan-section h2 { color: #FFD700 !important; text-shadow: 2px 2px 0 #000000, -2px -2px 0 #000000, 2px -2px 0 #000000, -2px 2px 0 #000000, 0 4px 15px rgba(0, 0, 0, 0.9) !important; font-size: 2.5rem !important; font-weight: 900 !important; margin-bottom: 10px; letter-spacing: 1px; }
 #sambutanNama { color: #FFFF00 !important; text-shadow: 2px 2px 0 #000000, -2px -2px 0 #000000, 2px -2px 0 #000000, -2px 2px 0 #000000, 0 0 20px rgba(255, 255, 0, 0.5) !important; font-size: 2rem !important; font-weight: 900 !important; }
@@ -159,7 +139,6 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 .sambutan-konten::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
 .sambutan-konten::-webkit-scrollbar-thumb { background: #2a5298; border-radius: 10px; }
 .sambutan-konten h3 { color: #2a5298; font-size: 1.3rem; margin-bottom: 5px !important; }
-
 #pegawai { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788938874/profil.jpg') no-repeat center center fixed; background-size: cover; padding: 80px 20px; position: relative; }
 #pegawai h2 { color: #1e3c72 !important; text-shadow: -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff, 2px 2px 0 #ffffff, 0 4px 12px rgba(0, 0, 0, 0.4) !important; font-size: 2.8rem !important; font-weight: 900 !important; letter-spacing: 1px; margin-bottom: 10px; }
 #pegawai .subtitle { color: #2a5298 !important; text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff, 0 3px 8px rgba(0, 0, 0, 0.3) !important; font-size: 1.15rem !important; font-weight: 600 !important; margin-bottom: 40px; }
@@ -174,32 +153,20 @@ section .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-s
 .pegawai-card .avatar, .pegawai-foto { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; overflow: hidden; border: 3px solid #ffd700 !important; }
 .pegawai-foto { object-fit: cover; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .pegawai-foto.error { display: none !important; }
-
 .peta-section { background: url('https://res.cloudinary.com/isqzubgm/image/upload/v1788939487/lumpisang.jpg') no-repeat center center fixed; background-size: cover; padding: 80px 20px; position: relative; }
 .peta-section::before { display: none !important; content: none !important; background: none !important; }
 .peta-container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
 .peta-header { margin-bottom: 20px; text-align: center; }
 .peta-header h2 { color: #1e3c72 !important; text-shadow: -3px -3px 0 #ffffff, 3px -3px 0 #ffffff, -3px 3px 0 #ffffff, 3px 3px 0 #ffffff, 0 5px 15px rgba(0, 0, 0, 0.5) !important; font-size: 2.8rem !important; font-weight: 900 !important; letter-spacing: 1px; margin-bottom: 10px; }
 .peta-header p { color: #2a5298 !important; text-shadow: -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff, 2px 2px 0 #ffffff, 0 3px 10px rgba(0, 0, 0, 0.4) !important; font-size: 1.1rem !important; font-weight: 700 !important; margin-bottom: 30px; }
-#google-map-embed { 
-  width: 100%; 
-  height: 500px; 
-  border-radius: 20px !important; 
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(30, 60, 114, 0.3) !important; 
-  border: 3px solid #ffffff !important; 
-  background: #ffffff !important; 
-  z-index: 1; 
-}
-
+#google-map-embed { width: 100%; height: 500px; border-radius: 20px !important; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(30, 60, 114, 0.3) !important; border: 3px solid #ffffff !important; background: #ffffff !important; z-index: 1; }
 #kontak .subtitle { display: none !important; }
 .kontak-card { background: white; padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
 .kontak-card p { font-size: 0.9rem; margin-bottom: 8px; }
-
 footer { background: #1e3c72; color: white; padding: 20px 15px; text-align: center; font-size: 0.85rem; }
 footer a { color: #ffd700; display: block; margin: 5px 0; }
 .empty-state { text-align: center; padding: 30px 20px; color: #888; grid-column: 1/-1; font-size: 0.9rem; }
 .result-count { text-align: center; color: #666; font-size: 0.85rem; margin-bottom: 10px; }
-
 .berita-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center; padding: 15px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .berita-modal.active { display: flex !important; }
 .berita-modal-content { background: white; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; border-radius: 15px; position: relative; animation: modalSlideIn 0.3s ease; -webkit-overflow-scrolling: touch; }
@@ -211,7 +178,12 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
 .berita-modal-date { color: #888; font-size: 0.85rem; margin-bottom: 10px; }
 .berita-modal-title { color: #1e3c72; font-size: 1.5rem; margin-bottom: 15px; line-height: 1.3; }
 .berita-modal-text { color: #333; font-size: 0.95rem; line-height: 1.7; white-space: pre-wrap; }
-
+.berita-share-buttons { margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-share-wa { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #25D366; color: white; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.9rem; box-shadow: 0 3px 10px rgba(37,211,102,0.3); transition: 0.3s; }
+.btn-share-wa:hover { background: #1ebe57; transform: translateY(-2px); }
+.btn-share-wa img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+.btn-copy-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #1e3c72; color: white; border: none; border-radius: 25px; font-weight: 600; font-size: 0.9rem; cursor: pointer; box-shadow: 0 3px 10px rgba(30,60,114,0.3); transition: 0.3s; }
+.btn-copy-link:hover { background: #2563eb; transform: translateY(-2px); }
 .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
 .lightbox.active { display: flex; }
 .lightbox-content { max-width: 95%; max-height: 90%; position: relative; }
@@ -222,7 +194,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
 .lightbox-caption { color: white; text-align: center; margin-top: 15px; font-size: 0.9rem; }
 .lightbox-caption h3 { margin: 0 0 5px 0; font-size: 1.2rem; }
 .lightbox-caption p { margin: 0; color: #ccc; }
-
 .wa-menu-container { position: fixed; bottom: 25px; right: 25px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .wa-options { display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.8); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); transform-origin: bottom right; }
 .wa-options.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
@@ -231,7 +202,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
 .wa-main-btn { width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: white; border: none; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); display: flex; align-items: center; justify-content: center; }
 .wa-main-btn:hover { transform: scale(1.15) rotate(10deg); background: #20bd5a; box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5); }
 .wa-main-btn.active { background: #e74c3c; transform: rotate(45deg); box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4); }
-
 @media(min-width: 769px) {
   .navbar { padding: 15px 40px; }
   .navbar h1 { font-size: 1.4rem; }
@@ -268,7 +238,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
   .wa-option { min-width: 200px; font-size: 0.9rem; padding: 12px 18px; }
   .wa-main-btn { width: 60px; height: 60px; font-size: 2rem; }
 }
-
 @media(max-width: 768px) {
   .navbar { flex-wrap: wrap; padding: 10px 15px !important; }
   .navbar h1 { font-size: 1rem !important; flex: 1 1 100%; margin-bottom: 10px; }
@@ -333,760 +302,40 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
   .pegawai-card p strong { font-size: 0.8rem !important; }
   .pegawai-card p { font-size: 0.75rem !important; }
   .peta-section { background-attachment: scroll; padding: 50px 15px; }
- /* Kartu Berita - Diperkecil di mobile (DIPERBAIKI) */
-#newsCarouselContainer { perspective: 1000px; padding: 30px 0 !important; }
-#newsCarousel3d { height: 500px !important; } /* Tinggi carousel ditambah */
-.news-carousel-card { 
-  width: 280px !important; /* Lebar ditambah */
-  height: 480px !important; /* Tinggi total ditambah */
-  margin-left: -140px !important; 
-  margin-top: -240px !important; 
-}
-.news-carousel-card img { 
-  height: 200px !important; /* Tinggi gambar ditambah agar proporsional */
-  object-fit: cover !important; /* Pastikan gambar tetap proporsional */
-}
-.news-carousel-card-content { 
-  height: 280px !important; /* Tinggi konten disesuaikan */
-  padding: 12px !important; 
-  overflow: hidden !important; /* Hilangkan overflow */
-}
-.news-carousel-card-content h4 { 
-  font-size: 0.95rem !important; 
-  -webkit-line-clamp: 2; 
-  margin-bottom: 6px !important;
-  line-height: 1.3 !important; /* Line height lebih rapat */
-}
-.news-carousel-card-content .date { 
-  font-size: 0.75rem !important; 
-  margin-bottom: 8px !important; 
-}
-.news-carousel-card-content p { 
-  font-size: 0.8rem !important; 
-  -webkit-line-clamp: 5; /* Tambah baris teks */
-  line-height: 1.4 !important; 
-}
-  #newsCarouselContainer .carousel-btn { width: 36px !important; height: 36px !important; font-size: 1.1rem !important; }
+  #newsCarouselContainer { perspective: 1000px; padding: 40px 0; }
+  #newsCarousel3d { height: 380px; }
+  .news-carousel-card { width: 240px !important; height: 320px !important; margin-left: -120px !important; margin-top: -160px !important; }
+  .news-carousel-card img { height: 160px !important; }
+  .news-carousel-card-content { height: 160px !important; padding: 12px !important; }
+  .news-carousel-card-content h4 { font-size: 0.9rem !important; -webkit-line-clamp: 2; margin-bottom: 6px !important; }
+  .news-carousel-card-content .date { font-size: 0.75rem !important; margin-bottom: 6px !important; }
+  .news-carousel-card-content p { font-size: 0.8rem !important; -webkit-line-clamp: 2; line-height: 1.4 !important; }
+  #newsCarouselContainer .carousel-btn { width: 40px !important; height: 40px !important; font-size: 1.2rem !important; }
   #newsCarouselContainer .carousel-btn-prev { left: 5px !important; }
   #newsCarouselContainer .carousel-btn-next { right: 5px !important; }
-  #newsCarouselInfo { font-size: 0.75rem !important; }
-  #newsCarouselIndicators .carousel-indicator { width: 8px !important; height: 8px !important; }
+  #newsCarouselInfo { font-size: 0.8rem !important; }
+  #newsCarouselIndicators .carousel-indicator { width: 10px !important; height: 10px !important; }
 }
-
 @media(max-width: 360px) {
-  .news-carousel-card { 
-    width: 260px !important; 
-    height: 450px !important; 
-    margin-left: -130px !important; 
-    margin-top: -225px !important; 
-  }
-  .news-carousel-card img { 
-    height: 180px !important; /* Gambar lebih besar */
-    object-fit: cover !important; 
-  }
-  .news-carousel-card-content { 
-    height: 270px !important; 
-    padding: 10px !important;
-    overflow: hidden !important;
-  }
-  .news-carousel-card-content h4 { 
-    font-size: 0.9rem !important;
-    line-height: 1.3 !important;
-  }
-  .news-carousel-card-content p { 
-    font-size: 0.75rem !important;
-    -webkit-line-clamp: 5; /* Lebih banyak baris */
-  }
+  .news-carousel-card { width: 260px !important; height: 450px !important; margin-left: -130px !important; margin-top: -225px !important; }
+  .news-carousel-card img { height: 180px !important; object-fit: cover !important; }
+  .news-carousel-card-content { height: 270px !important; padding: 10px !important; overflow: hidden !important; }
+  .news-carousel-card-content h4 { font-size: 0.9rem !important; line-height: 1.3 !important; }
+  .news-carousel-card-content p { font-size: 0.75rem !important; -webkit-line-clamp: 5; }
   #newsCarousel3d { height: 480px !important; }
 }
-
-/* ========================================= */
-/* PERBAIKI UKURAN KARTU BERITA - MOBILE     */
-/* Samakan dengan ukuran kartu galeri        */
-/* ========================================= */
-
-@media(max-width: 768px) {
-  #newsCarouselContainer {
-    perspective: 1000px;
-    padding: 40px 0;
-  }
-  
-  #newsCarousel3d {
-    height: 380px; /* Samakan dengan galeri */
-  }
-  
-  .news-carousel-card {
-    width: 240px !important; /* Samakan dengan galeri */
-    height: 320px !important; /* Samakan dengan galeri */
-    margin-left: -120px !important; /* Setengah dari width */
-    margin-top: -160px !important; /* Setengah dari height */
-  }
-  
-  .news-carousel-card img {
-    height: 160px !important; /* Samakan dengan galeri */
-  }
-  
-  .news-carousel-card-content {
-    height: 160px !important; /* Sesuaikan dengan tinggi kartu baru */
-    padding: 12px !important; /* Samakan dengan galeri */
-  }
-  
-  .news-carousel-card-content h4 {
-    font-size: 0.9rem !important; /* Samakan dengan galeri */
-    -webkit-line-clamp: 2; /* Maksimal 2 baris */
-    margin-bottom: 6px !important;
-  }
-  
-  .news-carousel-card-content .date {
-    font-size: 0.75rem !important; /* Samakan dengan galeri */
-    margin-bottom: 6px !important;
-  }
-  
-  .news-carousel-card-content p {
-    font-size: 0.8rem !important; /* Samakan dengan galeri */
-    -webkit-line-clamp: 2; /* Maksimal 2 baris */
-    line-height: 1.4 !important;
-  }
-  
-  #newsCarouselContainer .carousel-btn {
-    width: 40px !important; /* Samakan dengan galeri */
-    height: 40px !important;
-    font-size: 1.2rem !important;
-  }
-  
-  #newsCarouselContainer .carousel-btn-prev {
-    left: 5px !important;
-  }
-  
-  #newsCarouselContainer .carousel-btn-next {
-    right: 5px !important;
-  }
-  
-  #newsCarouselInfo {
-    font-size: 0.8rem !important; /* Samakan dengan galeri */
-  }
-  
-  #newsCarouselIndicators .carousel-indicator {
-    width: 10px !important; /* Samakan dengan galeri */
-    height: 10px !important;
-  }
-}
-
-/* ========================================= */
-/* SAMBUTAN LURAH - MOBILE DENGAN SCROLL     */
-/* ========================================= */
-
-@media(max-width: 768px) {
-  .sambutan-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    max-width: 100%;
-    padding: 0 15px;
-  }
-  
-  .sambutan-foto-wrapper {
-    flex-shrink: 0;
-    margin-bottom: 20px;
-  }
-  
-  .sambutan-foto, .sambutan-foto-placeholder {
-    width: 200px !important;
-    height: 200px !important;
-    font-size: 4rem;
-    object-position: center 15%;
-  }
-  
-  /* KONTEN SAMBUTAN - FIXED HEIGHT DENGAN SCROLL */
-  .sambutan-konten {
-    flex: 1;
-    max-height: 350px !important; /* Batasi tinggi */
-    overflow-y: auto !important; /* Aktifkan scroll */
-    padding: 15px !important;
-    padding-right: 10px !important;
-    background: rgba(0, 0, 0, 0.4) !important; /* Background semi-transparan */
-    border-radius: 15px !important;
-    backdrop-filter: blur(5px) !important;
-    border: 2px solid rgba(255, 215, 0, 0.3) !important;
-    text-align: left !important;
-  }
-  
-  /* Custom Scrollbar untuk Mobile */
-  .sambutan-konten::-webkit-scrollbar {
-    width: 6px !important;
-  }
-  
-  .sambutan-konten::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border-radius: 10px !important;
-  }
-  
-  .sambutan-konten::-webkit-scrollbar-thumb {
-    background: #ffd700 !important;
-    border-radius: 10px !important;
-  }
-  
-  .sambutan-konten::-webkit-scrollbar-thumb:hover {
-    background: #ffeb3b !important;
-  }
-  
-  /* Judul & Nama */
-  .sambutan-konten h2 {
-    font-size: 1.4rem !important;
-    margin-bottom: 8px !important;
-    text-align: center !important;
-  }
-  
-  .sambutan-konten h3 {
-    font-size: 1.2rem !important;
-    margin-bottom: 5px !important;
-    text-align: center !important;
-  }
-  
-  .sambutan-konten .jabatan {
-    font-size: 0.9rem !important;
-    text-align: center !important;
-    margin-bottom: 15px !important;
-  }
-  
-  /* Paragraf teks */
-  .sambutan-konten p {
-    font-size: 0.9rem !important;
-    line-height: 1.5 !important;
-    margin-bottom: 10px !important;
-    text-align: justify !important;
-  }
-}
-
-/* Untuk layar sangat kecil */
-@media(max-width: 360px) {
-  .sambutan-konten {
-    max-height: 300px !important;
-    padding: 12px !important;
-  }
-  
-  .sambutan-konten h2 {
-    font-size: 1.2rem !important;
-  }
-  
-  .sambutan-konten p {
-    font-size: 0.85rem !important;
-  }
-}
-
-.stats {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-top: 3px solid #ffd700;
-  border-bottom: 3px solid #ffd700;
-}
-
-.stat-card {
-  background: white;
-  padding: 25px 15px;
-  border-radius: 15px;
-  text-align: center;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: transform 0.3s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-}
-/* Animasi angka visitor counter */
-.stat-card h3 {
-  transition: all 0.3s ease;
-}
-
-.stat-card h3.counting {
-  color: #e74c3c;
-  transform: scale(1.1);
-}
-
-/* Badge online indicator */
-.online-badge {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: #27ae60;
-  border-radius: 50%;
-  margin-right: 5px;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-/* Sembunyikan nomor WhatsApp di section Kontak */
-#kontakCard p:nth-child(2),
-#kontakCard p:nth-child(3),
-#kontakCard p:nth-child(4),
-#kontakCard p:nth-child(5) {
-  display: none !important;
-}
-
-/* Atau sembunyikan semua yang mengandung "WhatsApp" */
-#kontakCard a[href*="wa.me"] {
-  display: none !important;
-}
-
-/* ===== MODAL KEGIATAN APARAT ===== */
-.aparat-kegiatan-modal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  z-index: 2000;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-.aparat-kegiatan-modal.active {
-  display: flex !important;
-}
-.aparat-kegiatan-content {
-  background: white;
-  max-width: 900px;
-  width: 100%;
-  max-height: 90vh;
-  border-radius: 20px;
-  overflow: hidden;
-  position: relative;
-  animation: modalSlideIn 0.3s ease;
-}
-.aparat-kegiatan-header {
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-.aparat-kegiatan-header h3 {
-  font-size: 1.5rem;
-  margin-bottom: 5px;
-}
-.aparat-kegiatan-header p {
-  opacity: 0.9;
-  font-size: 0.95rem;
-}
-.aparat-kegiatan-carousel {
-  position: relative;
-  padding: 30px 20px;
-  min-height: 400px;
-}
-.aparat-kegiatan-carousel .carousel-track {
-  display: flex;
-  transition: transform 0.5s ease;
-}
-.aparat-kegiatan-carousel .carousel-slide {
-  min-width: 100%;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.aparat-kegiatan-carousel .carousel-slide img {
-  max-width: 100%;
-  max-height: 400px;
-  object-fit: contain;
-  border-radius: 10px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-}
-.aparat-kegiatan-carousel .carousel-caption {
-  margin-top: 15px;
-  text-align: center;
-  color: #333;
-}
-.aparat-kegiatan-carousel .carousel-caption h4 {
-  color: #1e3c72;
-  margin-bottom: 5px;
-}
-.aparat-kegiatan-carousel .carousel-caption .tanggal {
-  color: #888;
-  font-size: 0.85rem;
-  margin-bottom: 10px;
-}
-.aparat-kegiatan-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(30, 60, 114, 0.9);
-  color: white;
-  border: none;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  font-size: 1.3rem;
-  cursor: pointer;
-  z-index: 10;
-  transition: 0.3s;
-}
-.aparat-kegiatan-nav:hover {
-  background: #ffd700;
-  color: #1e3c72;
-}
-.aparat-kegiatan-nav.prev { left: 10px; }
-.aparat-kegiatan-nav.next { right: 10px; }
-.aparat-kegiatan-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: rgba(231, 76, 60, 0.9);
-  color: white;
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 10;
-}
-.aparat-kegiatan-close:hover {
-  background: #c0392b;
-}
-.aparat-kegiatan-dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  padding: 15px;
-}
-.aparat-kegiatan-dots .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ddd;
-  cursor: pointer;
-  transition: 0.3s;
-}
-.aparat-kegiatan-dots .dot.active {
-  background: #1e3c72;
-  transform: scale(1.3);
-}
-.aparat-kegiatan-empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: #888;
-}
-.aparat-kegiatan-empty .icon {
-  font-size: 4rem;
-  margin-bottom: 15px;
-}
-/* Cursor pointer untuk kartu aparat */
-.pegawai-card {
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.pegawai-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(30, 60, 114, 0.3);
-}
-.pegawai-card .view-hint {
-  display: none;
-  margin-top: 10px;
-  font-size: 0.75rem;
-  color: #2a5298;
-  font-weight: 600;
-}
-.pegawai-card:hover .view-hint {
-  display: block;
-}
-
-/* ===== MODAL KEGIATAN APARAT - 3D CAROUSEL STYLE ===== */
-.aparat-kegiatan-modal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.95);
-  z-index: 2000;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.aparat-kegiatan-modal.active {
-  display: flex !important;
-}
-
-.aparat-kegiatan-content {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
-  height: 90vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.aparat-kegiatan-header {
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
-  color: white;
-  padding: 20px 30px;
-  border-radius: 20px 20px 0 0;
-  text-align: center;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-}
-
-.aparat-kegiatan-header h3 {
-  font-size: 1.8rem;
-  margin-bottom: 5px;
-  font-weight: 700;
-}
-
-.aparat-kegiatan-header p {
-  opacity: 0.9;
-  font-size: 1rem;
-}
-
-.aparat-kegiatan-carousel-container {
-  flex: 1;
-  position: relative;
-  background: white;
-  border-radius: 0 0 20px 20px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* 3D Carousel Container */
-.aparat-carousel-3d {
-  position: relative;
-  width: 100%;
-  height: 500px;
-  perspective: 1200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 30px;
-}
-
-.aparat-carousel-track {
-  position: relative;
-  width: 400px;
-  height: 600px;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.aparat-carousel-card {
-  position: absolute;
-  width: 400px;
-  height: 600px;
-  left: 50%;
-  top: 50%;
-  margin-left: -200px;
-  margin-top: -300px;
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  cursor: pointer;
-  backface-visibility: hidden;
-}
-
-.aparat-carousel-card img {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-  border-radius: 20px 20px 0 0;
-}
-
-.aparat-carousel-card-content {
-  padding: 25px;
-  height: 250px;
-  overflow: hidden;
-}
-
-.aparat-carousel-card-content h4 {
-  color: #1e3c72;
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.aparat-carousel-card-content p {
-  color: #666;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.aparat-carousel-card-content .date {
-  display: inline-block;
-  background: #f0f9ff;
-  color: #1e3c72;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  margin-bottom: 15px;
-  font-weight: 600;
-}
-
-/* Carousel Buttons */
-.aparat-carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(30, 60, 114, 0.9);
-  color: white;
-  border: none;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 10;
-  transition: all 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-
-.aparat-carousel-btn:hover {
-  background: #ffd700;
-  color: #1e3c72;
-  transform: translateY(-50%) scale(1.1);
-}
-
-.aparat-carousel-btn.prev {
-  left: 20px;
-}
-
-.aparat-carousel-btn.next {
-  right: 20px;
-}
-
-/* Carousel Indicators */
-.aparat-carousel-indicators {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding: 20px;
-  margin-top: auto;
-}
-
-.aparat-carousel-indicators .indicator {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ddd;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.aparat-carousel-indicators .indicator.active {
-  background: #1e3c72;
-  transform: scale(1.3);
-}
-
-/* Carousel Info */
-.aparat-carousel-info {
-  text-align: center;
-  padding: 15px;
-  color: #666;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Close Button */
-.aparat-kegiatan-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: rgba(231, 76, 60, 0.9);
-  color: white;
-  border: none;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 10;
-  transition: all 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.aparat-kegiatan-close:hover {
-  background: #c0392b;
-  transform: rotate(90deg);
-}
-
-/* Empty State */
-.aparat-carousel-empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: #888;
-}
-
-.aparat-carousel-empty .icon {
-  font-size: 5rem;
-  margin-bottom: 20px;
-}
-
-.aparat-carousel-empty h4 {
-  color: #1e3c72;
-  margin-bottom: 10px;
-  font-size: 1.5rem;
-}
-
-/* Responsive */
-@media(max-width: 768px) {
-  .aparat-carousel-track {
-    width: 300px;
-    height: 450px;
-  }
-  
-  .aparat-carousel-card {
-    width: 300px;
-    height: 450px;
-    margin-left: -150px;
-    margin-top: -225px;
-  }
-  
-  .aparat-carousel-card img {
-    height: 250px;
-  }
-  
-  .aparat-carousel-card-content {
-    height: 200px;
-    padding: 20px;
-  }
-  
-  .aparat-carousel-card-content h4 {
-    font-size: 1.1rem;
-  }
-  
-  .aparat-carousel-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
-  }
-  
-  .aparat-carousel-btn.prev {
-    left: 10px;
-  }
-  
-  .aparat-carousel-btn.next {
-    right: 10px;
-  }
-  
-  .aparat-kegiatan-header h3 {
-    font-size: 1.3rem;
-  }
-}
+.stats { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-top: 3px solid #ffd700; border-bottom: 3px solid #ffd700; }
+.stat-card { background: white; padding: 25px 15px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s ease; }
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.stat-card h3 { transition: all 0.3s ease; }
+.stat-card h3.counting { color: #e74c3c; transform: scale(1.1); }
+.online-badge { display: inline-block; width: 8px; height: 8px; background: #27ae60; border-radius: 50%; margin-right: 5px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+#kontakCard p:nth-child(2), #kontakCard p:nth-child(3), #kontakCard p:nth-child(4), #kontakCard p:nth-child(5) { display: none !important; }
+#kontakCard a[href*="wa.me"] { display: none !important; }
 </style>
 </head>
 <body>
-
 <div class="navbar" id="home">
   <h1>🏛️ BALANTANG SMART <span id="syncIndicator" class="sync-indicator sync-offline">Offline</span></h1>
   <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu"></button>
@@ -1101,11 +350,7 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     <a href="#kontak">Kontak</a>
   </nav>
 </div>
-
-<div class="layanan-ticker">
-  <div class="layanan-ticker-content" id="layananTicker"></div>
-</div>
-
+<div class="layanan-ticker"><div class="layanan-ticker-content" id="layananTicker"></div></div>
 <div class="hero">
   <h2>🌟 Selamat Datang di Platform Digital Kelurahan Balantang</h2>
   <p>Mewujudkan pelayanan masyarakat yang modern, transparan, dan berbasis teknologi</p>
@@ -1115,7 +360,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     <a href="#news">📰 Berita Terkini</a>
   </div>
 </div>
-
 <section id="visi-misi">
   <h2>🎯 Visi & Misi</h2>
   <p class="subtitle">Arah Pembangunan Kelurahan</p>
@@ -1124,7 +368,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     <div class="vm-card"><h3>MISI</h3><p id="misiText">Memuat misi...</p></div>
   </div>
 </section>
-
 <section class="perangkat-section" id="perangkat">
   <h2>🏘️ Perangkat Kelurahan</h2>
   <p class="subtitle">Tim Pengabdi Masyarakat Balantang</p>
@@ -1141,7 +384,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     </div>
   </div>
 </section>
-
 <section id="gallery">
   <h2>📸 Galeri Kegiatan</h2>
   <p class="subtitle">Dokumentasi aktivitas pemerintah dan masyarakat Kelurahan Balantang</p>
@@ -1170,7 +412,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
   </div>
   <div class="carousel-info" id="carouselInfo"></div>
 </section>
-
 <section id="news">
   <h2>📰 BALANTANG NEWS</h2>
   <p class="subtitle">Berita & Informasi Terkini</p>
@@ -1189,7 +430,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
   </div>
   <div class="carousel-info" id="newsCarouselInfo"></div>
 </section>
-
 <section class="sambutan-section" id="sambutan">
   <div class="sambutan-container">
     <div class="sambutan-foto-wrapper" id="sambutanFotoWrapper">
@@ -1203,7 +443,6 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     </div>
   </div>
 </section>
-
 <section id="pegawai">
   <h2>👥 PROFIL APARAT KELURAHAN</h2>
   <p class="subtitle">Struktur Organisasi</p>
@@ -1211,66 +450,44 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     <div class="empty-state">Memuat data...</div>
   </div>
 </section>
-
 <section class="peta-section" id="peta">
   <div class="peta-container">
     <div class="peta-header">
-      <h2> Peta Kelurahan Balantang</h2>
+      <h2>🗺️ Peta Kelurahan Balantang</h2>
       <p>Lokasi Kantor Kelurahan Balantang, Kecamatan Batui, Kabupaten Banggai, Sulawesi Tengah</p>
     </div>
-    <iframe 
-      id="google-map-embed"
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.5!2d122.559383!3d-1.277894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMTYnNDAuNCJTIDEyMsKwMzMnMzMuOCJF!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
-      width="100%" 
-      height="100%" 
-      style="border:0;" 
-      allowfullscreen="" 
-      loading="lazy" 
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <iframe id="google-map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.5!2d122.559383!3d-1.277894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMTYnNDAuNCJTIDEyMsKwMzMnMzMuOCJF!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
-
-<!-- STATISTIK - DIPINDAHKAN KE SINI -->
 <div class="stats">
-  <div class="stat-card">
-    <h3 id="statTotalVisit">0</h3>
-    <p>Total Kunjungan</p>
-  </div>
-  <div class="stat-card">
-    <h3 id="statTodayVisit">0</h3>
-    <p>Kunjungan Hari Ini</p>
-  </div>
-  <div class="stat-card">
-    <h3 id="statOnline">0</h3>
-    <p>Pengunjung Online</p>
-  </div>
-  <div class="stat-card">
-    <h3 id="statUnique">0</h3>
-    <p>Pengunjung Unik</p>
-  </div>
+  <div class="stat-card"><h3 id="statTotalVisit">0</h3><p>Total Kunjungan</p></div>
+  <div class="stat-card"><h3 id="statTodayVisit">0</h3><p>Kunjungan Hari Ini</p></div>
+  <div class="stat-card"><h3 id="statOnline">0</h3><p>Pengunjung Online</p></div>
+  <div class="stat-card"><h3 id="statUnique">0</h3><p>Pengunjung Unik</p></div>
 </div>
-
-<section id="kontak">
-
 <section id="kontak">
   <h2>📞 HUBUNGI KAMI</h2>
   <p class="subtitle">Kontak & Lokasi</p>
   <div class="kontak-card" id="kontakCard">Memuat informasi kontak...</div>
 </section>
-
 <div class="berita-modal" id="beritaModal" onclick="if(event.target === this) closeBeritaModal()">
   <div class="berita-modal-content">
-    <button class="berita-modal-close" onclick="closeBeritaModal()"></button>
+    <button class="berita-modal-close" onclick="closeBeritaModal()">✕</button>
     <img id="beritaModalImage" src="" alt="" class="berita-modal-image" style="display: none;">
     <div class="berita-modal-body">
       <div class="berita-modal-date" id="beritaModalDate"></div>
       <h2 class="berita-modal-title" id="beritaModalTitle"></h2>
       <div class="berita-modal-text" id="beritaModalText"></div>
+      <div class="berita-share-buttons">
+        <a id="btnShareWA" href="#" target="_blank" class="btn-share-wa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA">
+          Bagikan via WhatsApp
+        </a>
+        <button onclick="salinLinkBerita()" class="btn-copy-link">🔗 Salin Link</button>
+      </div>
     </div>
   </div>
 </div>
-
 <div class="lightbox" id="lightbox">
   <div class="lightbox-content">
     <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">×</button>
@@ -1278,39 +495,21 @@ footer a { color: #ffd700; display: block; margin: 5px 0; }
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 </div>
-
 <div class="wa-menu-container">
   <div class="wa-options" id="waOptions">
-    <a href="#" id="waLink1" target="_blank" class="wa-option">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;">
-      <span id="waLabel1">Layanan Umum</span>
-    </a>
-    <a href="#" id="waLink2" target="_blank" class="wa-option">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;">
-      <span id="waLabel2">Pengaduan</span>
-    </a>
-    <a href="#" id="waLink3" target="_blank" class="wa-option">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;">
-      <span id="waLabel3">Darurat</span>
-    </a>
+    <a href="#" id="waLink1" target="_blank" class="wa-option"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;"><span id="waLabel1">Layanan Umum</span></a>
+    <a href="#" id="waLink2" target="_blank" class="wa-option"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;"><span id="waLabel2">Pengaduan</span></a>
+    <a href="#" id="waLink3" target="_blank" class="wa-option"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" style="width:20px;height:20px;"><span id="waLabel3">Darurat</span></a>
   </div>
-  <button class="wa-main-btn" onclick="toggleWaMenu()" aria-label="Buka Menu WhatsApp">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:35px;height:35px;">
-  </button>
+  <button class="wa-main-btn" onclick="toggleWaMenu()" aria-label="Buka Menu WhatsApp"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:35px;height:35px;"></button>
 </div>
-
 <footer>
   <h3>Balantang Smart</h3>
   <p>Platform digital untuk pelayanan masyarakat Kelurahan Balantang.</p>
-  <p style="margin-top:10px;">
-    <a href="#home">Beranda</a> | <a href="#visi-misi">Visi Misi</a> | <a href="#gallery">Galeri</a> | <a href="#news">Berita</a>
-  </p>
+  <p style="margin-top:10px;"><a href="#home">Beranda</a> | <a href="#visi-misi">Visi Misi</a> | <a href="#gallery">Galeri</a> | <a href="#news">Berita</a></p>
   <p style="margin-top:15px; opacity:0.8;">© 2026 Balantang Smart. All Rights Reserved. | <a href="admin.html">Login Admin</a></p>
 </footer>
-
-
 <script>
-// ====== KONFIGURASI FIREBASE ======
 const firebaseConfig = {
   apiKey: "AIzaSyAtat2xtBptqpkWu4qR9nKXbF71BcJSy6A",
   authDomain: "balantang-smart.firebaseapp.com",
@@ -1321,166 +520,75 @@ const firebaseConfig = {
   appId: "1:940310052288:web:b5e3b0dcaedb4d5ac79c25",
   measurementId: "G-CNTBME13MB"
 };
-
 firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
-// ====== VISITOR COUNTER ======
-function initVisitorCounter() {
-  const today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
-  
-  // Increment total visits
-  const totalVisitsRef = database.ref('statistics/totalVisits');
-  totalVisitsRef.transaction((current) => (current || 0) + 1);
-  
-  // Increment today's visits
-  const todayVisitsRef = database.ref(`statistics/dailyVisits/${today}`);
-  todayVisitsRef.transaction((current) => (current || 0) + 1);
-  
-  // Track unique visitors (using localStorage)
-  const visitorId = localStorage.getItem('visitorId') || generateVisitorId();
-  if (!localStorage.getItem('visitorId')) {
-    localStorage.setItem('visitorId', visitorId);
-    // First time visitor
-    database.ref('statistics/uniqueVisitors').transaction((current) => (current || 0) + 1);
-  }
-  
-  // Track online users (update every 10 seconds)
-  const userPresenceRef = database.ref(`onlineUsers/${visitorId}`);
-  userPresenceRef.set({
-    lastSeen: Date.now(),
-    page: window.location.pathname
-  });
-  
-  // Update presence every 10 seconds
-  const presenceInterval = setInterval(() => {
-    userPresenceRef.set({
-      lastSeen: Date.now(),
-      page: window.location.pathname
-    });
-  }, 10000);
-  
-  // Cleanup on page unload
-  window.addEventListener('beforeunload', () => {
-    clearInterval(presenceInterval);
-    userPresenceRef.remove();
-  });
-  
-  // Display statistics
-  displayVisitorStats();
-  
-  // Update online counter every 15 seconds
-  updateOnlineCounter();
-  setInterval(updateOnlineCounter, 15000);
-}
-
-function generateVisitorId() {
-  return 'visitor_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-}
-
-function updateOnlineCounter() {
-  const now = Date.now();
-  const fiveMinutesAgo = now - (5 * 60 * 1000); // 5 minutes ago
-  
-  database.ref('onlineUsers').once('value', (snapshot) => {
-    let onlineCount = 0;
-    snapshot.forEach((child) => {
-      const userData = child.val();
-      if (userData.lastSeen > fiveMinutesAgo) {
-        onlineCount++;
-      }
-    });
-    
-    const onlineElement = document.getElementById('statOnline');
-    if (onlineElement) {
-      animateValue(onlineElement, parseInt(onlineElement.textContent) || 0, onlineCount, 500);
-    }
-  });
-}
-
-function displayVisitorStats() {
-  // Total visits
-  database.ref('statistics/totalVisits').on('value', (snapshot) => {
-    const value = snapshot.val() || 0;
-    const element = document.getElementById('statTotalVisit');
-    if (element) animateValue(element, parseInt(element.textContent) || 0, value, 1000);
-  });
-  
-  // Today's visits
-  const today = new Date().toISOString().split('T')[0];
-  database.ref(`statistics/dailyVisits/${today}`).on('value', (snapshot) => {
-    const value = snapshot.val() || 0;
-    const element = document.getElementById('statTodayVisit');
-    if (element) animateValue(element, parseInt(element.textContent) || 0, value, 1000);
-  });
-  
-  // Unique visitors
-  database.ref('statistics/uniqueVisitors').on('value', (snapshot) => {
-    const value = snapshot.val() || 0;
-    const element = document.getElementById('statUnique');
-    if (element) animateValue(element, parseInt(element.textContent) || 0, value, 1000);
-  });
-}
-
-function animateValue(element, start, end, duration) {
-  if (start === end) return;
-  
-  const range = end - start;
-  const increment = end > start ? 1 : -1;
-  const stepTime = Math.abs(Math.floor(duration / range));
-  const maxStepTime = 50; // Maximum 50ms per step
-  const actualStepTime = Math.max(stepTime, maxStepTime);
-  
-  element.classList.add('counting');
-  
-  let current = start;
-  const timer = setInterval(() => {
-    current += increment;
-    element.textContent = current.toLocaleString('id-ID');
-    
-    if (current === end) {
-      clearInterval(timer);
-      element.classList.remove('counting');
-    }
-  }, actualStepTime);
-}
-
-// Initialize visitor counter
-setTimeout(initVisitorCounter, 1000); // Delay 1 second to ensure Firebase is ready
-console.log('✅ Firebase berhasil diinisialisasi');
-
-// ====== HELPER FUNCTIONS ======
 function isValidUrl(string) {
   if (!string) return false;
   try { new URL(string); return string.startsWith('http://') || string.startsWith('https://'); } catch (_) { return false; }
 }
-
 function extractYoutubeId(url) {
   if (!url) return '';
   const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
   return match ? match[1] : '';
 }
-
-// ====== NAVIGASI ======
-window.toggleMenu = function() {
-  document.getElementById('navbarNav').classList.toggle('active');
-};
+window.toggleMenu = function() { document.getElementById('navbarNav').classList.toggle('active'); };
 document.querySelectorAll('.navbar nav a').forEach(link => {
   link.addEventListener('click', () => document.getElementById('navbarNav').classList.remove('active'));
 });
-
-// ====== STATUS KONEKSI ======
 database.ref('.info/connected').on('value', (snapshot) => {
   const indicator = document.getElementById('syncIndicator');
-  if (snapshot.val() === true) {
-    indicator.className = 'sync-indicator sync-online';
-    indicator.textContent = '🟢 Online';
-  } else {
-    indicator.className = 'sync-indicator sync-offline';
-    indicator.textContent = '🟠 Offline';
-  }
+  if (snapshot.val() === true) { indicator.className = 'sync-indicator sync-online'; indicator.textContent = '🟢 Online'; }
+  else { indicator.className = 'sync-indicator sync-offline'; indicator.textContent = '🟠 Offline'; }
 });
-
-// ====== LOAD DATA ======
+function initVisitorCounter() {
+  const today = new Date().toISOString().split('T')[0];
+  database.ref('statistics/totalVisits').transaction((current) => (current || 0) + 1);
+  database.ref('statistics/dailyVisits/' + today).transaction((current) => (current || 0) + 1);
+  const visitorId = localStorage.getItem('visitorId') || ('visitor_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9));
+  if (!localStorage.getItem('visitorId')) {
+    localStorage.setItem('visitorId', visitorId);
+    database.ref('statistics/uniqueVisitors').transaction((current) => (current || 0) + 1);
+  }
+  const userPresenceRef = database.ref('onlineUsers/' + visitorId);
+  userPresenceRef.set({ lastSeen: Date.now(), page: window.location.pathname });
+  const presenceInterval = setInterval(() => { userPresenceRef.set({ lastSeen: Date.now(), page: window.location.pathname }); }, 10000);
+  window.addEventListener('beforeunload', () => { clearInterval(presenceInterval); userPresenceRef.remove(); });
+  displayVisitorStats();
+  updateOnlineCounter();
+  setInterval(updateOnlineCounter, 15000);
+}
+function updateOnlineCounter() {
+  const now = Date.now();
+  const fiveMinutesAgo = now - (5 * 60 * 1000);
+  database.ref('onlineUsers').once('value', (snapshot) => {
+    let onlineCount = 0;
+    snapshot.forEach((child) => { const userData = child.val(); if (userData.lastSeen > fiveMinutesAgo) onlineCount++; });
+    const onlineElement = document.getElementById('statOnline');
+    if (onlineElement) animateValue(onlineElement, parseInt(onlineElement.textContent) || 0, onlineCount, 500);
+  });
+}
+function displayVisitorStats() {
+  database.ref('statistics/totalVisits').on('value', (snapshot) => { const value = snapshot.val() || 0; const element = document.getElementById('statTotalVisit'); if (element) animateValue(element, parseInt(element.textContent) || 0, value, 1000); });
+  const today = new Date().toISOString().split('T')[0];
+  database.ref('statistics/dailyVisits/' + today).on('value', (snapshot) => { const value = snapshot.val() || 0; const element = document.getElementById('statTodayVisit'); if (element) animateValue(element, parseInt(element.textContent) || 0, value, 1000); });
+  database.ref('statistics/uniqueVisitors').on('value', (snapshot) => { const value = snapshot.val() || 0; const element = document.getElementById('statUnique'); if (element) animateValue(element, parseInt(element.textContent) || 0, value, 1000); });
+}
+function animateValue(element, start, end, duration) {
+  if (start === end) return;
+  const range = end - start;
+  const increment = end > start ? 1 : -1;
+  const stepTime = Math.abs(Math.floor(duration / range));
+  const maxStepTime = 50;
+  const actualStepTime = Math.max(stepTime, maxStepTime);
+  element.classList.add('counting');
+  let current = start;
+  const timer = setInterval(() => {
+    current += increment;
+    element.textContent = current.toLocaleString('id-ID');
+    if (current === end) { clearInterval(timer); element.classList.remove('counting'); }
+  }, actualStepTime);
+}
+setTimeout(initVisitorCounter, 1000);
 database.ref('statistik').on('value', (snapshot) => {
   const data = snapshot.val() || {};
   if (data.penduduk) document.getElementById('statPenduduk').textContent = data.penduduk;
@@ -1488,99 +596,53 @@ database.ref('statistik').on('value', (snapshot) => {
   if (data.pegawai !== undefined) document.getElementById('statPegawai').textContent = data.pegawai;
   if (data.layanan) document.getElementById('statLayanan').textContent = data.layanan;
 });
-
 database.ref('visiMisi').on('value', (snapshot) => {
   const data = snapshot.val() || {};
   document.getElementById('visiText').textContent = data.visi || 'Belum ada visi.';
   document.getElementById('misiText').textContent = data.misi || 'Belum ada misi.';
 });
-
-// ====== LOAD APARAT DENGAN KLIK UNTUK KEGIATAN ======
-let aparatDataArray = [];
-
 database.ref('pegawai').on('value', (snapshot) => {
   const data = snapshot.val() || {};
-  aparatDataArray = Object.values(data);
+  const aparatDataArray = Object.values(data);
   const pegawaiGrid = document.getElementById('pegawaiGrid');
-  
-  if (aparatDataArray.length === 0) {
-    pegawaiGrid.innerHTML = '<div class="empty-state">Belum ada data aparat.</div>';
-    return;
-  }
-  
-  pegawaiGrid.innerHTML = aparatDataArray.map((p, index) => {
+  if (aparatDataArray.length === 0) { pegawaiGrid.innerHTML = '<div class="empty-state">Belum ada data aparat.</div>'; return; }
+  pegawaiGrid.innerHTML = aparatDataArray.map((p) => {
     const initial = (p.nama || '?').charAt(0).toUpperCase();
     let avatarHTML = '';
     const hasFoto = p.foto && p.foto.trim() !== '';
     const isUrl = hasFoto && (p.foto.startsWith('http://') || p.foto.startsWith('https://'));
     const isBase64 = hasFoto && p.foto.startsWith('data:image');
-    
     if (isUrl || isBase64) {
-      avatarHTML = `<div class="pegawai-avatar-wrapper">
-        <img src="${p.foto}" alt="${p.nama}" class="pegawai-foto" loading="lazy" 
-             onerror="this.classList.add('error'); if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" 
-             onload="if(this.nextElementSibling) this.nextElementSibling.style.display='none';">
-        <div class="avatar" style="display:none;">${initial}</div>
-      </div>`;
+      avatarHTML = '<div class="pegawai-avatar-wrapper"><img src="' + p.foto + '" alt="' + p.nama + '" class="pegawai-foto" loading="lazy" onerror="this.classList.add(\'error\'); if(this.nextElementSibling) this.nextElementSibling.style.display=\'flex\';" onload="if(this.nextElementSibling) this.nextElementSibling.style.display=\'none\';"><div class="avatar" style="display:none;">' + initial + '</div></div>';
     } else {
-      avatarHTML = `<div class="pegawai-avatar-wrapper"><div class="avatar">${initial}</div></div>`;
+      avatarHTML = '<div class="pegawai-avatar-wrapper"><div class="avatar">' + initial + '</div></div>';
     }
-    
-    return `<div class="pegawai-card" onclick="openAparatKegiatan(${index})">
-      ${avatarHTML}
-      <h4>${p.nama || 'Nama tidak tersedia'}</h4>
-      <p><strong>${p.jabatan || '-'}</strong></p>
-      <p>${p.unit || ''}</p>
-      <div class="view-hint">📸 Klik untuk lihat kegiatan</div>
-    </div>`;
+    return '<div class="pegawai-card">' + avatarHTML + '<h4>' + (p.nama || 'Nama tidak tersedia') + '</h4><p><strong>' + (p.jabatan || '-') + '</strong></p><p>' + (p.unit || '') + '</p></div>';
   }).join('');
 });
-
 database.ref('sambutan').on('value', (snapshot) => {
   const data = snapshot.val() || {};
   const fotoWrapper = document.getElementById('sambutanFotoWrapper');
   if (data.foto && data.foto.trim() !== '') {
     if (data.foto.startsWith('http://') || data.foto.startsWith('https://') || data.foto.startsWith('data:image')) {
-      fotoWrapper.innerHTML = `<img src="${data.foto}" alt="Lurah Balantang" class="sambutan-foto" onerror="this.outerHTML='<div class=\\'sambutan-foto-placeholder\\'></div>';">`;
-    } else {
-      fotoWrapper.innerHTML = `<div class="sambutan-foto-placeholder">👤</div>`;
-    }
-  } else {
-    fotoWrapper.innerHTML = `<div class="sambutan-foto-placeholder">👤</div>`;
-  }
+      fotoWrapper.innerHTML = '<img src="' + data.foto + '" alt="Lurah Balantang" class="sambutan-foto" onerror="this.outerHTML=\'<div class=\\\'sambutan-foto-placeholder\\\'></div>\';">';
+    } else { fotoWrapper.innerHTML = '<div class="sambutan-foto-placeholder">👤</div>'; }
+  } else { fotoWrapper.innerHTML = '<div class="sambutan-foto-placeholder">👤</div>'; }
   document.getElementById('sambutanNama').textContent = data.nama || 'Nama Lurah';
   document.getElementById('sambutanJabatan').textContent = data.jabatan || 'Lurah Balantang';
-  document.getElementById('sambutanTeks').innerHTML = data.teks ? data.teks.split('\n').filter(p => p.trim() !== '').map(p => `<p>${p}</p>`).join('') : '<p>Belum ada sambutan.</p>';
+  document.getElementById('sambutanTeks').innerHTML = data.teks ? data.teks.split('\n').filter(p => p.trim() !== '').map(p => '<p>' + p + '</p>').join('') : '<p>Belum ada sambutan.</p>';
 });
-
 database.ref('kontak').on('value', (snapshot) => {
   const data = snapshot.val() || {};
   let htmlKontak = '';
-  if (data.alamat) htmlKontak += `<p style="margin-bottom: 12px; line-height: 1.6;"><strong> Alamat:</strong><br>${data.alamat}</p>`;
-  if (data.telepon1 && data.telepon1 !== '-') {
-    const wa1 = data.telepon1.replace(/[^0-9]/g, '');
-    const wa1Formatted = wa1.startsWith('0') ? '62' + wa1.substring(1) : wa1;
-    htmlKontak += `<p style="margin-bottom: 8px;"><strong> WhatsApp 1:</strong> <a href="https://wa.me/${wa1Formatted}" style="color:#2a5298; font-weight:600; text-decoration:underline;" target="_blank">${data.telepon1}</a></p>`;
-  }
-  if (data.telepon2 && data.telepon2 !== '-') {
-    const wa2 = data.telepon2.replace(/[^0-9]/g, '');
-    const wa2Formatted = wa2.startsWith('0') ? '62' + wa2.substring(1) : wa2;
-    htmlKontak += `<p style="margin-bottom: 8px;"><strong>📱 WhatsApp 2:</strong> <a href="https://wa.me/${wa2Formatted}" style="color:#2a5298; font-weight:600; text-decoration:underline;" target="_blank">${data.telepon2}</a></p>`;
-  }
-  if (data.telepon3 && data.telepon3 !== '-') {
-    const wa3 = data.telepon3.replace(/[^0-9]/g, '');
-    const wa3Formatted = wa3.startsWith('0') ? '62' + wa3.substring(1) : wa3;
-    htmlKontak += `<p style="margin-bottom: 8px;"><strong> WhatsApp 3:</strong> <a href="https://wa.me/${wa3Formatted}" style="color:#2a5298; font-weight:600; text-decoration:underline;" target="_blank">${data.telepon3}</a></p>`;
-  }
-  if (data.email && data.email !== '-') {
-    htmlKontak += `<p style="margin-top: 12px;"><strong>️ Email:</strong> <a href="mailto:${data.email}" style="color:#2a5298; font-weight:600; text-decoration:underline;">${data.email}</a></p>`;
-  }
+  if (data.alamat) htmlKontak += '<p style="margin-bottom: 12px; line-height: 1.6;"><strong>📍 Alamat:</strong><br>' + data.alamat + '</p>';
+  if (data.telepon1 && data.telepon1 !== '-') { const wa1 = data.telepon1.replace(/[^0-9]/g, ''); const wa1Formatted = wa1.startsWith('0') ? '62' + wa1.substring(1) : wa1; htmlKontak += '<p style="margin-bottom: 8px;"><strong>📱 WhatsApp 1:</strong> <a href="https://wa.me/' + wa1Formatted + '" style="color:#2a5298; font-weight:600; text-decoration:underline;" target="_blank">' + data.telepon1 + '</a></p>'; }
+  if (data.telepon2 && data.telepon2 !== '-') { const wa2 = data.telepon2.replace(/[^0-9]/g, ''); const wa2Formatted = wa2.startsWith('0') ? '62' + wa2.substring(1) : wa2; htmlKontak += '<p style="margin-bottom: 8px;"><strong>📱 WhatsApp 2:</strong> <a href="https://wa.me/' + wa2Formatted + '" style="color:#2a5298; font-weight:600; text-decoration:underline;" target="_blank">' + data.telepon2 + '</a></p>'; }
+  if (data.telepon3 && data.telepon3 !== '-') { const wa3 = data.telepon3.replace(/[^0-9]/g, ''); const wa3Formatted = wa3.startsWith('0') ? '62' + wa3.substring(1) : wa3; htmlKontak += '<p style="margin-bottom: 8px;"><strong>📱 WhatsApp 3:</strong> <a href="https://wa.me/' + wa3Formatted + '" style="color:#2a5298; font-weight:600; text-decoration:underline;" target="_blank">' + data.telepon3 + '</a></p>'; }
+  if (data.email && data.email !== '-') { htmlKontak += '<p style="margin-top: 12px;"><strong>📧 Email:</strong> <a href="mailto:' + data.email + '" style="color:#2a5298; font-weight:600; text-decoration:underline;">' + data.email + '</a></p>'; }
   if (!htmlKontak) htmlKontak = '<p style="color: #999;">Belum ada informasi kontak.</p>';
   document.getElementById('kontakCard').innerHTML = htmlKontak;
 });
-
-
-// ====== WIDGET WHATSAPP ======
 window.toggleWaMenu = function() {
   const options = document.getElementById('waOptions');
   const btn = document.querySelector('.wa-main-btn');
@@ -1608,173 +670,115 @@ database.ref('kontak').on('value', (snapshot) => {
   const wa1 = formatWANumber(data.telepon1);
   const wa2 = formatWANumber(data.telepon2);
   const wa3 = formatWANumber(data.telepon3);
-  if (wa1) {
-    document.getElementById('waLink1').href = `https://wa.me/${wa1}?text=Halo%20Layanan%20Umum%20Kelurahan%20Balantang...`;
-    document.getElementById('waLabel1').textContent = 'Layanan Umum';
-  } else { document.getElementById('waLink1').style.display = 'none'; }
-  if (wa2) {
-    document.getElementById('waLink2').href = `https://wa.me/${wa2}?text=Halo%20Pengaduan%20Kelurahan%20Balantang...`;
-    document.getElementById('waLabel2').textContent = 'Pengaduan';
-  } else { document.getElementById('waLink2').style.display = 'none'; }
-  if (wa3) {
-    document.getElementById('waLink3').href = `https://wa.me/${wa3}?text=Halo%20Darurat%20Kelurahan%20Balantang!`;
-    document.getElementById('waLabel3').textContent = 'Darurat';
-  } else { document.getElementById('waLink3').style.display = 'none'; }
-  if (!wa1 && !wa2 && !wa3) {
-    const container = document.querySelector('.wa-menu-container');
-    if (container) container.style.display = 'none';
-  }
+  if (wa1) { document.getElementById('waLink1').href = 'https://wa.me/' + wa1 + '?text=Halo%20Layanan%20Umum%20Kelurahan%20Balantang...'; document.getElementById('waLabel1').textContent = 'Layanan Umum'; } else { document.getElementById('waLink1').style.display = 'none'; }
+  if (wa2) { document.getElementById('waLink2').href = 'https://wa.me/' + wa2 + '?text=Halo%20Pengaduan%20Kelurahan%20Balantang...'; document.getElementById('waLabel2').textContent = 'Pengaduan'; } else { document.getElementById('waLink2').style.display = 'none'; }
+  if (wa3) { document.getElementById('waLink3').href = 'https://wa.me/' + wa3 + '?text=Halo%20Darurat%20Kelurahan%20Balantang!'; document.getElementById('waLabel3').textContent = 'Darurat'; } else { document.getElementById('waLink3').style.display = 'none'; }
+  if (!wa1 && !wa2 && !wa3) { const container = document.querySelector('.wa-menu-container'); if (container) container.style.display = 'none'; }
 });
-// --- RUNNING TEXT LAYANAN ---
 async function initLayananTicker() {
   const tickerContainer = document.getElementById('layananTicker');
-  if (!tickerContainer) {
-    console.error('❌ Element layananTicker tidak ditemukan!');
-    return;
-  }
-  
-  console.log('🔄 Memuat data layanan dari Firebase...');
-  
+  if (!tickerContainer) return;
   try {
     const snapshot = await database.ref('layanan').orderByChild('order').once('value');
     const data = snapshot.val();
-    
-    console.log('📊 Data layanan dari Firebase:', data);
-    
     if (!data || Object.keys(data).length === 0) {
-      console.log('⚠️ Tidak ada data layanan, menggunakan default...');
-      const defaultLayanan = [
-        { icon: '📋', text: 'Pelayanan Administrasi Kependudukan', order: 1 },
-        { icon: '📄', text: 'Pengurusan Surat Keterangan', order: 2 },
-        { icon: '💼', text: 'Layanan BPJS & Bantuan Sosial', order: 3 },
-        { icon: '🏠', text: 'Pengurusan IMB & Tanah', order: 4 },
-        { icon: '', text: 'Akta Kelahiran & Kematian', order: 5 },
-        { icon: '⏰', text: 'Jam Layanan: Senin-Jumat 08:00-16:00', order: 6 }
-      ];
-      
-      const content = defaultLayanan.map(item => 
-        `<div class="layanan-ticker-item"><span>${item.icon}</span><span>${item.text}</span></div>`
-      ).join('');
-      
+      const defaultLayanan = [{ icon: '📋', text: 'Website Balantang Smart', order: 1 }, { icon: '📄', text: 'Aplikasi E-MAHISIK', order: 2 }, { icon: '💼', text: 'Aplikasi SIKADER', order: 3 }, { icon: '🏠', text: 'Aplikasi ARDIKEL+', order: 4 }, { icon: '', text: 'REGISTER SURAT ONLINE', order: 5 }, { icon: '⏰', text: 'Jam Layanan: Senin-Jumat 08:00-16:00', order: 6 }];
+      const content = defaultLayanan.map(item => '<div class="layanan-ticker-item"><span>' + item.icon + '</span><span>' + item.text + '</span></div>').join('');
       tickerContainer.innerHTML = content + content;
-      console.log('✅ Running text default dimuat');
       return;
     }
-    
-    // Convert to array dan sort by order
-    const layananArray = Object.entries(data).map(([key, value]) => ({
-      key,
-      ...value,
-      order: value.order || 99
-    }));
-    
-    // Sort berdasarkan order
+    const layananArray = Object.entries(data).map(([key, value]) => ({ key, ...value, order: value.order || 99 }));
     layananArray.sort((a, b) => a.order - b.order);
-    
-    console.log('📋 Layanan setelah diurutkan:', layananArray);
-    
-    // Generate HTML
-    const content = layananArray.map(item => {
-      const icon = item.icon || '';
-      const text = item.text || '';
-      return `<div class="layanan-ticker-item"><span>${icon}</span><span>${text}</span></div>`;
-    }).join('');
-    
-    // Duplikasi untuk animasi smooth
+    const content = layananArray.map(item => '<div class="layanan-ticker-item"><span>' + (item.icon || '') + '</span><span>' + (item.text || '') + '</span></div>').join('');
     tickerContainer.innerHTML = content + content;
-    
-    console.log(`✅ Running text dimuat dengan ${layananArray.length} item`);
-    
   } catch (error) {
-    console.error('❌ Error loading layanan:', error);
-    
-    // Fallback ke default
-    const defaultLayanan = [
-      { icon: '', text: 'Pelayanan Administrasi Kependudukan' },
-      { icon: '📄', text: 'Pengurusan Surat Keterangan' }
-    ];
-    
-    const content = defaultLayanan.map(item => 
-      `<div class="layanan-ticker-item"><span>${item.icon}</span><span>${item.text}</span></div>`
-    ).join('');
-    
+    const defaultLayanan = [{ icon: '', text: 'Pelayanan Administrasi Kependudukan' }, { icon: '📄', text: 'Pengurusan Surat Keterangan' }];
+    const content = defaultLayanan.map(item => '<div class="layanan-ticker-item"><span>' + item.icon + '</span><span>' + item.text + '</span></div>').join('');
     tickerContainer.innerHTML = content + content;
   }
 }
-
-// Panggil saat halaman dimuat
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initLayananTicker);
-} else {
-  initLayananTicker();
-}
-// ====== BERITA - DATA GLOBAL ======
-let beritaDataArray = [];
-let beritaCarouselIndex = 0;
-
-// ====== LOAD BERITA ======
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initLayananTicker); } else { initLayananTicker(); }
+var beritaDataArray = [];
+var beritaKeysArray = [];
+var beritaCarouselIndex = 0;
+var currentBeritaKey = null;
 database.ref('berita').on('value', (snapshot) => {
   const data = snapshot.val() || {};
-  beritaDataArray = Object.values(data).reverse();
+  const entries = Object.entries(data).reverse();
+  beritaKeysArray = entries.map(function(entry) { return entry[0]; });
+  beritaDataArray = entries.map(function(entry) { return entry[1]; });
   console.log('📰 Total berita dimuat:', beritaDataArray.length);
   updateNewsTicker();
   initNewsCarousel();
+  cekParameterNews();
 });
-
-// ====== MODAL BERITA ======
+function cekParameterNews() {
+  const params = new URLSearchParams(window.location.search);
+  const newsKey = params.get('news');
+  if (!newsKey) return;
+  const index = beritaKeysArray.indexOf(newsKey);
+  if (index !== -1) {
+    setTimeout(function() {
+      const newsSection = document.getElementById('news');
+      if (newsSection) newsSection.scrollIntoView({ behavior: 'smooth' });
+      openBeritaModal(index);
+    }, 800);
+  } else {
+    console.warn('⚠️ Key berita tidak ditemukan:', newsKey);
+  }
+}
 window.openBeritaModal = function(index) {
   const berita = beritaDataArray[index];
   if (!berita) return;
+  currentBeritaKey = beritaKeysArray[index];
   const modal = document.getElementById('beritaModal');
   const image = document.getElementById('beritaModalImage');
   if (isValidUrl(berita.gambar)) { image.src = berita.gambar; image.style.display = 'block'; } else { image.style.display = 'none'; }
-  document.getElementById('beritaModalDate').textContent = berita.tanggal ? ' ' + berita.tanggal : '';
+  document.getElementById('beritaModalDate').textContent = berita.tanggal ? '📅 ' + berita.tanggal : '';
   document.getElementById('beritaModalTitle').textContent = berita.judul;
   document.getElementById('beritaModalText').textContent = berita.isi || 'Tidak ada isi berita.';
+  const shareUrl = window.location.origin + window.location.pathname + '?news=' + currentBeritaKey;
+  const shareText = encodeURIComponent('📰 ' + berita.judul + '\n\n' + shareUrl);
+  document.getElementById('btnShareWA').href = 'https://wa.me/?text=' + shareText;
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
 };
 window.closeBeritaModal = function() {
   document.getElementById('beritaModal').classList.remove('active');
   document.body.style.overflow = 'auto';
+  currentBeritaKey = null;
 };
-
-// ====== RUNNING TEXT BERITA ======
+window.salinLinkBerita = function() {
+  if (!currentBeritaKey) return;
+  const link = window.location.origin + window.location.pathname + '?news=' + currentBeritaKey;
+  navigator.clipboard.writeText(link).then(function() { alert('✅ Link berhasil disalin!\n\n' + link + '\n\nPaste di WhatsApp/medsos.'); })
+  .catch(function() { const t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); alert('✅ Link disalin: ' + link); });
+};
 function updateNewsTicker() {
   const tickerContent = document.getElementById('tickerContent');
   if (!tickerContent) return;
-  if (beritaDataArray.length === 0) {
-    tickerContent.innerHTML = '<span class="ticker-item">Belum ada berita</span>';
-    return;
-  }
-  const items = beritaDataArray.map((b, idx) => {
+  if (beritaDataArray.length === 0) { tickerContent.innerHTML = '<span class="ticker-item">Belum ada berita</span>'; return; }
+  const items = beritaDataArray.map(function(b, idx) {
     const tanggal = b.tanggal || '';
     const judul = b.judul || 'Tanpa Judul';
-    return `<div class="ticker-item" onclick="window.openBeritaModal(${idx})">${judul}<span class="date">📅 ${tanggal}</span></div>`;
+    return '<div class="ticker-item" onclick="window.openBeritaModal(' + idx + ')">' + judul + '<span class="date">📅 ' + tanggal + '</span></div>';
   }).join('');
   tickerContent.innerHTML = items + items;
 }
-
-// ====== 3D CAROUSEL BERITA ======
 function initNewsCarousel() {
   const carousel = document.getElementById('newsCarousel3d');
   if (!carousel) return;
-  if (beritaDataArray.length === 0) {
-    carousel.innerHTML = '<div class="news-carousel-empty">Belum ada berita.</div>';
-    return;
-  }
+  if (beritaDataArray.length === 0) { carousel.innerHTML = '<div class="news-carousel-empty">Belum ada berita.</div>'; return; }
   const totalCards = beritaDataArray.length;
   const angleStep = 360 / totalCards;
   const radius = totalCards > 6 ? 450 : 400;
-  carousel.innerHTML = beritaDataArray.map((berita, index) => {
+  carousel.innerHTML = beritaDataArray.map(function(berita, index) {
     const angle = angleStep * index;
-    const gambarHTML = isValidUrl(berita.gambar) 
-      ? `<img src="${berita.gambar}" alt="${berita.judul}" loading="lazy">` 
-      : '<div style="width:100%;height:300px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">📰</div>';
-    return `<div class="news-carousel-card" data-index="${index}" style="transform: rotateY(${angle}deg) translateZ(${radius}px);">${gambarHTML}<div class="news-carousel-card-content"><span class="date">📅 ${berita.tanggal || '-'}</span><h4>${berita.judul}</h4><p>${(berita.isi || '').substring(0, 150)}${berita.isi && berita.isi.length > 150 ? '...' : ''}</p></div></div>`;
+    const gambarHTML = isValidUrl(berita.gambar) ? '<img src="' + berita.gambar + '" alt="' + berita.judul + '" loading="lazy">' : '<div style="width:100%;height:300px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">📰</div>';
+    return '<div class="news-carousel-card" data-index="' + index + '" style="transform: rotateY(' + angle + 'deg) translateZ(' + radius + 'px);">' + gambarHTML + '<div class="news-carousel-card-content"><span class="date">📅 ' + (berita.tanggal || '-') + '</span><h4>' + berita.judul + '</h4><p>' + (berita.isi || '').substring(0, 150) + (berita.isi && berita.isi.length > 150 ? '...' : '') + '</p></div></div>';
   }).join('');
-  setTimeout(() => {
-    document.querySelectorAll('.news-carousel-card').forEach(card => {
+  setTimeout(function() {
+    document.querySelectorAll('.news-carousel-card').forEach(function(card) {
       card.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -1787,15 +791,14 @@ function initNewsCarousel() {
   createNewsIndicators();
   updateNewsInfo();
 }
-
 function updateNewsCarouselPosition() {
   const carousel = document.getElementById('newsCarousel3d');
   const totalCards = beritaDataArray.length;
   if (totalCards === 0) return;
   const angleStep = 360 / totalCards;
   const rotation = -beritaCarouselIndex * angleStep;
-  carousel.style.transform = `rotateY(${rotation}deg)`;
-  document.querySelectorAll('.news-carousel-card').forEach((card, index) => {
+  carousel.style.transform = 'rotateY(' + rotation + 'deg)';
+  document.querySelectorAll('.news-carousel-card').forEach(function(card, index) {
     const diff = Math.abs(index - beritaCarouselIndex);
     const minDiff = Math.min(diff, totalCards - diff);
     if (minDiff === 0) { card.style.opacity = '1'; card.style.filter = 'brightness(1)'; card.style.zIndex = '10'; }
@@ -1803,7 +806,6 @@ function updateNewsCarouselPosition() {
     else { card.style.opacity = '0.4'; card.style.filter = 'brightness(0.6)'; card.style.zIndex = '1'; }
   });
 }
-
 function rotateNewsCarousel(direction) {
   const totalCards = beritaDataArray.length;
   if (totalCards === 0) return;
@@ -1812,15 +814,14 @@ function rotateNewsCarousel(direction) {
   updateNewsIndicators();
   updateNewsInfo();
 }
-
 function createNewsIndicators() {
   const indicatorsContainer = document.getElementById('newsCarouselIndicators');
   if (!indicatorsContainer) return;
   const totalCards = beritaDataArray.length;
   if (totalCards === 0) { indicatorsContainer.innerHTML = ''; return; }
   const maxIndicators = Math.min(totalCards, 10);
-  indicatorsContainer.innerHTML = Array.from({length: maxIndicators}, (_, i) => `<div class="carousel-indicator ${i === 0 ? 'active' : ''}" data-index="${i}"></div>`).join('');
-  document.querySelectorAll('#newsCarouselIndicators .carousel-indicator').forEach(indicator => {
+  indicatorsContainer.innerHTML = Array.from({length: maxIndicators}, function(_, i) { return '<div class="carousel-indicator ' + (i === 0 ? 'active' : '') + '" data-index="' + i + '"></div>'; }).join('');
+  document.querySelectorAll('#newsCarouselIndicators .carousel-indicator').forEach(function(indicator) {
     indicator.addEventListener('click', function() {
       const index = parseInt(this.dataset.index);
       const diff = index - beritaCarouselIndex;
@@ -1828,28 +829,23 @@ function createNewsIndicators() {
     });
   });
 }
-
 function updateNewsIndicators() {
   const indicators = document.querySelectorAll('#newsCarouselIndicators .carousel-indicator');
   const totalCards = beritaDataArray.length;
   const maxIndicators = Math.min(totalCards, 10);
   const indicatorIndex = beritaCarouselIndex % maxIndicators;
-  indicators.forEach((indicator, index) => { indicator.classList.toggle('active', index === indicatorIndex); });
+  indicators.forEach(function(indicator, index) { indicator.classList.toggle('active', index === indicatorIndex); });
 }
-
 function updateNewsInfo() {
   const info = document.getElementById('newsCarouselInfo');
-  if (info && beritaDataArray.length > 0) { info.textContent = `Berita ${beritaCarouselIndex + 1} dari ${beritaDataArray.length}`; }
+  if (info && beritaDataArray.length > 0) { info.textContent = 'Berita ' + (beritaCarouselIndex + 1) + ' dari ' + beritaDataArray.length; }
 }
-
-// ====== 3D CAROUSEL GALERI ======
-let galeriData = [];
-let filteredGaleriData = [];
-let carouselCurrentIndex = 0;
-let carouselTypeFilter = 'all';
-let carouselCategoryFilter = 'all';
-let carouselSearch = '';
-
+var galeriData = [];
+var filteredGaleriData = [];
+var carouselCurrentIndex = 0;
+var carouselTypeFilter = 'all';
+var carouselCategoryFilter = 'all';
+var carouselSearch = '';
 function initGalleryCarousel() {
   database.ref('galeri').on('value', (snapshot) => {
     const data = snapshot.val() || {};
@@ -1859,12 +855,11 @@ function initGalleryCarousel() {
     applyFiltersAndRenderCarousel();
   });
 }
-
 function buildCategoryFilter(galeri) {
   const categories = [...new Set(galeri.map(g => g.kategori).filter(k => k))];
   const container = document.getElementById('categoryFilter');
   if (!container) return;
-  container.innerHTML = '<span class="filter-group-label">Kategori:</span><button class="filter-btn active" data-filter="all">Semua</button>' + categories.map(c => `<button class="filter-btn" data-filter="${c}">${c}</button>`).join('');
+  container.innerHTML = '<span class="filter-group-label">Kategori:</span><button class="filter-btn active" data-filter="all">Semua</button>' + categories.map(c => '<button class="filter-btn" data-filter="' + c + '">' + c + '</button>').join('');
   container.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       container.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1875,15 +870,11 @@ function buildCategoryFilter(galeri) {
     });
   });
 }
-
 function applyFiltersAndRenderCarousel() {
   let data = [...galeriData];
   if (carouselTypeFilter !== 'all') data = data.filter(g => g.jenis === carouselTypeFilter || g.type === carouselTypeFilter);
   if (carouselCategoryFilter !== 'all') data = data.filter(g => g.kategori === carouselCategoryFilter);
-  if (carouselSearch) {
-    const q = carouselSearch.toLowerCase();
-    data = data.filter(g => (g.judul || '').toLowerCase().includes(q) || (g.deskripsi || '').toLowerCase().includes(q) || (g.kategori || '').toLowerCase().includes(q));
-  }
+  if (carouselSearch) { const q = carouselSearch.toLowerCase(); data = data.filter(g => (g.judul || '').toLowerCase().includes(q) || (g.deskripsi || '').toLowerCase().includes(q) || (g.kategori || '').toLowerCase().includes(q)); }
   data.sort((a, b) => new Date(b.tanggal || 0) - new Date(a.tanggal || 0));
   filteredGaleriData = data;
   renderCarousel();
@@ -1891,7 +882,6 @@ function applyFiltersAndRenderCarousel() {
   createIndicators();
   updateInfo();
 }
-
 function renderCarousel() {
   const carousel = document.getElementById('carousel3d');
   if (!carousel) return;
@@ -1899,16 +889,16 @@ function renderCarousel() {
   const totalCards = filteredGaleriData.length;
   const angleStep = 360 / totalCards;
   const radius = totalCards > 6 ? 400 : 350;
-  carousel.innerHTML = filteredGaleriData.map((item, index) => {
+  carousel.innerHTML = filteredGaleriData.map(function(item, index) {
     const angle = angleStep * index;
     const url = item.url || '';
     const isVideo = item.jenis === 'video' || item.type === 'video';
-    const thumb = isVideo ? (item.thumbnail || `https://img.youtube.com/vi/${extractYoutubeId(url)}/hqdefault.jpg`) : url;
-    const gambarHTML = isValidUrl(url) ? `<img src="${thumb}" alt="${item.judul}" loading="lazy">` : '<div style="width:100%;height:200px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">📸</div>';
-    return `<div class="carousel-card" data-index="${index}" style="transform: rotateY(${angle}deg) translateZ(${radius}px);">${item.kategori ? `<span class="category-badge">${item.kategori}</span>` : ''}<span class="type-badge">${isVideo ? '🎥 Video' : ' Foto'}</span>${gambarHTML}<div class="carousel-card-content"><span class="date"> ${item.tanggal || '-'}</span><h4>${item.judul}</h4><p>${(item.deskripsi || '').substring(0, 80)}${item.deskripsi && item.deskripsi.length > 80 ? '...' : ''}</p></div></div>`;
+    const thumb = isVideo ? (item.thumbnail || 'https://img.youtube.com/vi/' + extractYoutubeId(url) + '/hqdefault.jpg') : url;
+    const gambarHTML = isValidUrl(url) ? '<img src="' + thumb + '" alt="' + item.judul + '" loading="lazy">' : '<div style="width:100%;height:200px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">📸</div>';
+    return '<div class="carousel-card" data-index="' + index + '" style="transform: rotateY(' + angle + 'deg) translateZ(' + radius + 'px);">' + (item.kategori ? '<span class="category-badge">' + item.kategori + '</span>' : '') + '<span class="type-badge">' + (isVideo ? '🎥 Video' : ' Foto') + '</span>' + gambarHTML + '<div class="carousel-card-content"><span class="date"> ' + (item.tanggal || '-') + '</span><h4>' + item.judul + '</h4><p>' + (item.deskripsi || '').substring(0, 80) + (item.deskripsi && item.deskripsi.length > 80 ? '...' : '') + '</p></div></div>';
   }).join('');
-  setTimeout(() => {
-    document.querySelectorAll('.carousel-card').forEach(card => {
+  setTimeout(function() {
+    document.querySelectorAll('.carousel-card').forEach(function(card) {
       card.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -1919,7 +909,6 @@ function renderCarousel() {
     });
   }, 100);
 }
-
 function rotateCarousel(direction) {
   const totalCards = filteredGaleriData.length;
   if (totalCards === 0) return;
@@ -1928,15 +917,14 @@ function rotateCarousel(direction) {
   updateIndicators();
   updateInfo();
 }
-
 function updateCarouselPosition() {
   const carousel = document.getElementById('carousel3d');
   const totalCards = filteredGaleriData.length;
   if (totalCards === 0) return;
   const angleStep = 360 / totalCards;
   const rotation = -carouselCurrentIndex * angleStep;
-  carousel.style.transform = `rotateY(${rotation}deg)`;
-  document.querySelectorAll('.carousel-card').forEach((card, index) => {
+  carousel.style.transform = 'rotateY(' + rotation + 'deg)';
+  document.querySelectorAll('.carousel-card').forEach(function(card, index) {
     const diff = Math.abs(index - carouselCurrentIndex);
     const minDiff = Math.min(diff, totalCards - diff);
     if (minDiff === 0) { card.style.opacity = '1'; card.style.filter = 'brightness(1)'; card.style.zIndex = '10'; }
@@ -1944,15 +932,14 @@ function updateCarouselPosition() {
     else { card.style.opacity = '0.4'; card.style.filter = 'brightness(0.6)'; card.style.zIndex = '1'; }
   });
 }
-
 function createIndicators() {
   const indicatorsContainer = document.getElementById('carouselIndicators');
   if (!indicatorsContainer) return;
   const totalCards = filteredGaleriData.length;
   if (totalCards === 0) { indicatorsContainer.innerHTML = ''; return; }
   const maxIndicators = Math.min(totalCards, 10);
-  indicatorsContainer.innerHTML = Array.from({length: maxIndicators}, (_, i) => `<div class="carousel-indicator ${i === 0 ? 'active' : ''}" data-index="${i}"></div>`).join('');
-  document.querySelectorAll('.carousel-indicator').forEach(indicator => {
+  indicatorsContainer.innerHTML = Array.from({length: maxIndicators}, function(_, i) { return '<div class="carousel-indicator ' + (i === 0 ? 'active' : '') + '" data-index="' + i + '"></div>'; }).join('');
+  document.querySelectorAll('.carousel-indicator').forEach(function(indicator) {
     indicator.addEventListener('click', function() {
       const index = parseInt(this.dataset.index);
       const diff = index - carouselCurrentIndex;
@@ -1960,22 +947,19 @@ function createIndicators() {
     });
   });
 }
-
 function updateIndicators() {
   const indicators = document.querySelectorAll('.carousel-indicator');
   const totalCards = filteredGaleriData.length;
   const maxIndicators = Math.min(totalCards, 10);
   const indicatorIndex = carouselCurrentIndex % maxIndicators;
-  indicators.forEach((indicator, index) => { indicator.classList.toggle('active', index === indicatorIndex); });
+  indicators.forEach(function(indicator, index) { indicator.classList.toggle('active', index === indicatorIndex); });
 }
-
 function updateInfo() {
   const info = document.getElementById('carouselInfo');
   const resultCount = document.getElementById('resultCount');
-  if (info) { if (filteredGaleriData.length > 0) info.textContent = `Kegiatan ${carouselCurrentIndex + 1} dari ${filteredGaleriData.length}`; else info.textContent = 'Tidak ada kegiatan'; }
-  if (resultCount) resultCount.textContent = filteredGaleriData.length > 0 ? `Menampilkan ${filteredGaleriData.length} kegiatan` : '';
+  if (info) { if (filteredGaleriData.length > 0) info.textContent = 'Kegiatan ' + (carouselCurrentIndex + 1) + ' dari ' + filteredGaleriData.length; else info.textContent = 'Tidak ada kegiatan'; }
+  if (resultCount) resultCount.textContent = filteredGaleriData.length > 0 ? 'Menampilkan ' + filteredGaleriData.length + ' kegiatan' : '';
 }
-
 document.querySelectorAll('.gallery-filter .filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.gallery-filter .filter-btn').forEach(b => b.classList.remove('active'));
@@ -1985,22 +969,15 @@ document.querySelectorAll('.gallery-filter .filter-btn').forEach(btn => {
     applyFiltersAndRenderCarousel();
   });
 });
-
 const searchInput = document.getElementById('searchInput');
 if (searchInput) {
   let searchTimeout;
   searchInput.addEventListener('input', (e) => {
     clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      carouselSearch = e.target.value.trim();
-      carouselCurrentIndex = 0;
-      applyFiltersAndRenderCarousel();
-    }, 300);
+    searchTimeout = setTimeout(() => { carouselSearch = e.target.value.trim(); carouselCurrentIndex = 0; applyFiltersAndRenderCarousel(); }, 300);
   });
 }
 window.clearSearch = function() { if (searchInput) searchInput.value = ''; carouselSearch = ''; carouselCurrentIndex = 0; applyFiltersAndRenderCarousel(); };
-
-// ====== LIGHTBOX GALERI ======
 window.openLightbox = function(item) {
   const lb = document.getElementById('lightbox');
   const media = document.getElementById('lightboxMedia');
@@ -2009,16 +986,14 @@ window.openLightbox = function(item) {
   const isVideo = item.jenis === 'video' || item.type === 'video';
   if (isVideo) {
     const ytId = extractYoutubeId(url);
-    if (ytId) media.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" frameborder="0" allowfullscreen style="width:90vw;height:60vh;max-width:100%;max-height:85vh;border-radius:10px;"></iframe>`;
-    else media.innerHTML = `<video src="${url}" controls autoplay style="max-width:100%;max-height:85vh;border-radius:10px;"></video>`;
-  } else { media.innerHTML = `<img src="${url}" alt="${item.judul}" style="max-width:100%;max-height:85vh;border-radius:10px;">`; }
-  caption.innerHTML = `<h3>${item.judul}</h3>${item.kategori ? `<p style="color:#ffd700;">🏷️ ${item.kategori}</p>` : ''}<p>${item.deskripsi || ''}</p><small>${item.tanggal || ''}</small>`;
+    if (ytId) media.innerHTML = '<iframe src="https://www.youtube.com/embed/' + ytId + '?autoplay=1" frameborder="0" allowfullscreen style="width:90vw;height:60vh;max-width:100%;max-height:85vh;border-radius:10px;"></iframe>';
+    else media.innerHTML = '<video src="' + url + '" controls autoplay style="max-width:100%;max-height:85vh;border-radius:10px;"></video>';
+  } else { media.innerHTML = '<img src="' + url + '" alt="' + item.judul + '" style="max-width:100%;max-height:85vh;border-radius:10px;">'; }
+  caption.innerHTML = '<h3>' + item.judul + '</h3>' + (item.kategori ? '<p style="color:#ffd700;">🏷️ ' + item.kategori + '</p>' : '') + '<p>' + (item.deskripsi || '') + '</p><small>' + (item.tanggal || '') + '</small>';
   lb.classList.add('active');
 };
 window.closeLightbox = function() { document.getElementById('lightbox').classList.remove('active'); document.getElementById('lightboxMedia').innerHTML = ''; };
 document.getElementById('lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
-
-// ====== KEYBOARD NAVIGATION ======
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeBeritaModal(); closeLightbox(); }
   const newsSection = document.getElementById('news');
@@ -2040,8 +1015,6 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
-
-// ====== MOBILE SCROLL FIX ======
 (function() {
   var SCROLL_THRESHOLD = 15;
   var touchStartY = 0, touchStartX = 0, isScrolling = false, touchMoved = false, touchStartTime = 0;
@@ -2052,7 +1025,6 @@ document.addEventListener('keydown', (e) => {
   var scrollTimeout;
   window.addEventListener('scroll', function() { isScrolling = true; clearTimeout(scrollTimeout); scrollTimeout = setTimeout(function() { isScrolling = false; touchMoved = false; }, 200); }, { passive: true });
 })();
-
 (function() {
   function fixMobileOverflow() {
     if (window.innerWidth <= 768) {
@@ -2067,194 +1039,12 @@ document.addEventListener('keydown', (e) => {
   let scrollTimeout;
   window.addEventListener('scroll', function() { clearTimeout(scrollTimeout); scrollTimeout = setTimeout(fixMobileOverflow, 100); });
 })();
-
-// ====== INISIALISASI ======
-initGalleryCarousel();
-console.log('✅ Website Balantang Smart siap!');
-
-// ====== MODAL KEGIATAN APARAT ======
-let aparatKegiatanData = [];
-let aparatKegiatanIndex = 0;
-let currentAparatId = null;
-
-function openAparatKegiatan(aparatIndex) {
-  const aparat = aparatDataArray[aparatIndex];
-  if (!aparat) return;
-  
-  // Simpan ID aparat (gunakan nama sebagai ID jika tidak ada ID unik)
-  currentAparatId = aparat.nama ? aparat.nama.replace(/\s+/g, '_').toLowerCase() : 'aparat_' + aparatIndex;
-  
-  document.getElementById('aparatKegiatanNama').textContent = aparat.nama || 'Nama tidak tersedia';
-  document.getElementById('aparatKegiatanJabatan').textContent = aparat.jabatan || '-';
-  
-  // Load kegiatan dari Firebase
-  loadAparatKegiatan(currentAparatId);
-  
-  document.getElementById('aparatKegiatanModal').classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function loadAparatKegiatan(aparatId) {
-  const track = document.getElementById('aparatKegiatanTrack');
-  const dots = document.getElementById('aparatKegiatanDots');
-  
-  track.innerHTML = '<div style="text-align:center;padding:40px;color:#888;">Memuat data...</div>';
-  dots.innerHTML = '';
-  aparatKegiatanData = [];
-  aparatKegiatanIndex = 0;
-  
-  database.ref('aparatKegiatan/' + aparatId).once('value').then(snapshot => {
-    const data = snapshot.val() || {};
-    aparatKegiatanData = Object.entries(data).map(([key, value]) => ({
-      key,
-      ...value
-    }));
-    
-    // Sort by tanggal (terbaru dulu)
-    aparatKegiatanData.sort((a, b) => new Date(b.tanggal || 0) - new Date(a.tanggal || 0));
-    
-    if (aparatKegiatanData.length === 0) {
-      track.innerHTML = `
-        <div class="aparat-kegiatan-empty">
-          <div class="icon">📷</div>
-          <h4>Belum ada foto kegiatan</h4>
-          <p>Foto kegiatan untuk aparat ini belum ditambahkan.</p>
-        </div>`;
-      return;
-    }
-    
-    // Render slides
-    track.innerHTML = aparatKegiatanData.map(item => `
-      <div class="carousel-slide">
-        <img src="${item.foto}" alt="${item.caption || 'Kegiatan'}" loading="lazy" 
-             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%23ddd%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2220%22>Gambar tidak tersedia</text></svg>';">
-        <div class="carousel-caption">
-          <h4>${item.caption || 'Kegiatan'}</h4>
-          <p class="tanggal">📅 ${item.tanggal || '-'}</p>
-        </div>
-      </div>
-    `).join('');
-    
-    // Render dots
-    dots.innerHTML = aparatKegiatanData.map((_, i) => 
-      `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToAparatKegiatan(${i})"></div>`
-    ).join('');
-    
-    updateAparatKegiatanPosition();
-  }).catch(error => {
-    console.error('Error loading kegiatan:', error);
-    track.innerHTML = '<div class="aparat-kegiatan-empty"><div class="icon">⚠️</div><p>Gagal memuat data</p></div>';
-  });
-}
-
-function moveAparatKegiatan(direction) {
-  if (aparatKegiatanData.length === 0) return;
-  aparatKegiatanIndex = (aparatKegiatanIndex + direction + aparatKegiatanData.length) % aparatKegiatanData.length;
-  updateAparatKegiatanPosition();
-  updateAparatKegiatanDots();
-}
-
-function goToAparatKegiatan(index) {
-  aparatKegiatanIndex = index;
-  updateAparatKegiatanPosition();
-  updateAparatKegiatanDots();
-}
-
-function updateAparatKegiatanPosition() {
-  const track = document.getElementById('aparatKegiatanTrack');
-  if (!track) return;
-  track.style.transform = `translateX(-${aparatKegiatanIndex * 100}%)`;
-}
-
-function updateAparatKegiatanDots() {
-  const dots = document.querySelectorAll('#aparatKegiatanDots .dot');
-  dots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === aparatKegiatanIndex);
-  });
-}
-
-function closeAparatKegiatanModal() {
-  document.getElementById('aparatKegiatanModal').classList.remove('active');
-  document.body.style.overflow = 'auto';
-  aparatKegiatanData = [];
-  aparatKegiatanIndex = 0;
-}
-
-// Keyboard navigation
-document.addEventListener('keydown', (e) => {
-  const modal = document.getElementById('aparatKegiatanModal');
-  if (modal && modal.classList.contains('active')) {
-    if (e.key === 'Escape') closeAparatKegiatanModal();
-    if (e.key === 'ArrowLeft') moveAparatKegiatan(-1);
-    if (e.key === 'ArrowRight') moveAparatKegiatan(1);
-  }
-});
-
-// Touch/swipe support untuk mobile
-let touchStartX = 0;
-document.getElementById('aparatKegiatanModal').addEventListener('touchstart', (e) => {
-  touchStartX = e.touches[0].clientX;
-});
-document.getElementById('aparatKegiatanModal').addEventListener('touchend', (e) => {
-  const touchEndX = e.changedTouches[0].clientX;
-  const diff = touchStartX - touchEndX;
-  if (Math.abs(diff) > 50) {
-    if (diff > 0) moveAparatKegiatan(1);
-    else moveAparatKegiatan(-1);
-  }
-});
-// ====== UPDATE PETA DARI FIREBASE ======
 database.ref('kontak').on('value', (snapshot) => {
   const data = snapshot.val() || {};
-  if (data.mapEmbedUrl) {
-    const mapFrame = document.getElementById('google-map-embed');
-    if (mapFrame) {
-      mapFrame.src = data.mapEmbedUrl;
-    }
-  }
+  if (data.mapEmbedUrl) { const mapFrame = document.getElementById('google-map-embed'); if (mapFrame) mapFrame.src = data.mapEmbedUrl; }
 });
+initGalleryCarousel();
+console.log('✅ Website Balantang Smart siap!');
 </script>
-<!-- MODAL KEGIATAN APARAT -->
-<div class="aparat-kegiatan-modal" id="aparatKegiatanModal" onclick="if(event.target === this) closeAparatKegiatanModal()">
-  <div class="aparat-kegiatan-content">
-    <button class="aparat-kegiatan-close" onclick="closeAparatKegiatanModal()" aria-label="Tutup">×</button>
-    <div class="aparat-kegiatan-header">
-      <h3 id="aparatKegiatanNama">Nama Aparat</h3>
-      <p id="aparatKegiatanJabatan">Jabatan</p>
-    </div>
-    <div class="aparat-kegiatan-carousel" id="aparatKegiatanCarousel">
-      <button class="aparat-kegiatan-nav prev" onclick="moveAparatKegiatan(-1)" aria-label="Sebelumnya"></button>
-      <div class="carousel-track" id="aparatKegiatanTrack"></div>
-      <button class="aparat-kegiatan-nav next" onclick="moveAparatKegiatan(1)" aria-label="Selanjutnya">❯</button>
-    </div>
-    <div class="aparat-kegiatan-dots" id="aparatKegiatanDots"></div>
-  </div>
-</div>
-
-<!-- MODAL KEGIATAN APARAT - 3D CAROUSEL -->
-<div class="aparat-kegiatan-modal" id="aparatKegiatanModal" onclick="if(event.target === this) closeAparatKegiatanModal()">
-  <button class="aparat-kegiatan-close" onclick="closeAparatKegiatanModal()" aria-label="Tutup">✕</button>
-  
-  <div class="aparat-kegiatan-content">
-    <div class="aparat-kegiatan-header">
-      <h3 id="aparatKegiatanNama">Nama Aparat</h3>
-      <p id="aparatKegiatanJabatan">Jabatan</p>
-    </div>
-    
-    <div class="aparat-kegiatan-carousel-container">
-      <div class="aparat-carousel-3d" id="aparatCarousel3d">
-        <div class="aparat-carousel-track" id="aparatCarouselTrack">
-          <!-- Cards will be generated by JavaScript -->
-        </div>
-      </div>
-      
-      <button type="button" class="aparat-carousel-btn prev" onclick="rotateAparatCarousel(-1)" aria-label="Sebelumnya">❮</button>
-      <button type="button" class="aparat-carousel-btn next" onclick="rotateAparatCarousel(1)" aria-label="Selanjutnya">❯</button>
-      
-      <div class="aparat-carousel-indicators" id="aparatCarouselIndicators"></div>
-      <div class="aparat-carousel-info" id="aparatCarouselInfo"></div>
-    </div>
-  </div>
-</div>
 </body>
 </html>
