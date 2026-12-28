@@ -196,7 +196,13 @@
     </div>
     <div class="form-group">
       <label>Password</label>
-      <input type="password" id="password" placeholder="Masukkan password">
+      <div style="position: relative;">
+  <input type="password" id="password" placeholder="Masukkan password" autocomplete="off" style="padding-right: 110px;">
+  <label style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem; color: #666; user-select: none; font-weight: 500; margin: 0;">
+    <input type="checkbox" id="showPassword" onchange="togglePassword()" style="width: 16px; height: 16px; cursor: pointer; accent-color: #1e3a8a;">
+    <span id="showPasswordLabel">Tampilkan</span>
+  </label>
+</div>
     </div>
     <button class="btn" onclick="login()">Login</button>
     <div class="login-info"><strong>Default:</strong> -</div>
@@ -506,7 +512,21 @@ firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
 
 // ====== LOGIN & LOGOUT ======
-function login() {
+// ===== FITUR TAMPILKAN/SEMBUNYIKAN PASSWORD =====
+window.togglePassword = function() {
+  const pwd = document.getElementById('password');
+  const cb  = document.getElementById('showPassword');
+  const lbl = document.getElementById('showPasswordLabel');
+  if (!pwd || !cb) return;
+  if (cb.checked) { 
+    pwd.type = 'text'; 
+    if (lbl) lbl.textContent = 'Sembunyikan'; 
+  } else { 
+    pwd.type = 'password'; 
+    if (lbl) lbl.textContent = 'Tampilkan'; 
+  }
+};
+ function login() {
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
   if (username === 'admin' && password === 'aponk#1972') {
